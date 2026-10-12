@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { DM_Sans, Geist_Mono, Syne } from "next/font/google";
 
-import { CosmicBackdropV3 } from "@/components/layout/CosmicBackdropV3";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { site } from "@/lib/site";
-import "./globals.css";
+import "./base.css";
+import "./studio.css";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const syne = Syne({
@@ -81,7 +82,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className="site-frame">
-          <CosmicBackdropV3 />
           <Nav />
           <div id="main-content" className="relative">
             {children}

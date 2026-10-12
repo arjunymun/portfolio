@@ -1,12 +1,31 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useEffect } from "react";
 
 export function ThemeToggle() {
+  useEffect(() => {
+    // Client-rendered error pages do not execute the layout's prepaint script.
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    try {
+      const stored = window.localStorage.getItem("theme");
+      document.documentElement.classList.toggle(
+        "dark",
+        stored ? stored === "dark" : prefersDark,
+      );
+    } catch (error) {
+      console.warn("Theme preference could not be restored.", error);
+      document.documentElement.classList.toggle("dark", prefersDark);
+    }
+  }, []);
+
   return (
     <button
       aria-label="Toggle color theme"
-      className="secondary-button !h-11 !w-11 !border-white/10 !bg-white/8 !p-0 !text-white hover:!text-[#e8a55e]"
+      className="studio-theme-toggle"
+      title="Toggle color theme"
       onClick={() => {
         const root = document.documentElement;
         const nextIsDark = !root.classList.contains("dark");
@@ -14,8 +33,11 @@ export function ThemeToggle() {
 
         try {
           window.localStorage.setItem("theme", nextIsDark ? "dark" : "light");
-        } catch {
-          // Ignore localStorage failures and keep the in-memory toggle behavior.
+        } catch (error) {
+          console.warn(
+            "Theme preference could not be saved; the current selection is still applied.",
+            error,
+          );
         }
       }}
       type="button"

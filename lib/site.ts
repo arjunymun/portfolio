@@ -38,7 +38,8 @@ export interface SiteConfig {
 }
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "http://localhost:3000";
 const configuredResumeUrl = process.env.NEXT_PUBLIC_RESUME_URL?.trim();
 const resumeHref = configuredResumeUrl || "/resume.pdf";
 const resumeIsExternal = /^https?:\/\//.test(resumeHref);
@@ -63,7 +64,7 @@ export const site: SiteConfig = {
   },
   navigation: [
     { label: "Work", href: "/#work" },
-    { label: "Universe", href: "/#universe" },
+    { label: "Approach", href: "/#universe" },
     { label: "Writing", href: "/blog" },
     { label: "Contact", href: "/#contact" },
   ],
