@@ -6,6 +6,7 @@
 @source "./";
 @source "../components/blog";
 @source "../components/studio";
+@source "../components/next";
 @source "../components/layout/Nav.tsx";
 @source "../components/layout/Footer.tsx";
 @source "../components/layout/ThemeToggle.tsx";

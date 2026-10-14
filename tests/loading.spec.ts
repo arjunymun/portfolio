@@ -10,7 +10,7 @@ test("first load excludes styles from retired portfolio scenes", async ({
   });
   await page.goto("/");
   const downloaded = (await Promise.all(styles)).join("\n");
-  expect(downloaded).toContain(".studio-hero");
+  expect(downloaded).toContain(".kinetic-hero");
   expect(downloaded).not.toContain(".cosmic-backdrop");
   expect(downloaded).not.toContain(".horizon-glow");
 });
@@ -32,7 +32,7 @@ for (const theme of ["light", "dark"]) {
       expect(response?.status()).toBe(404);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        theme === "dark" ? "rgb(23, 25, 29)" : "rgb(247, 248, 250)",
+        theme === "dark" ? "rgb(24, 34, 28)" : "rgb(245, 246, 248)",
       );
       const toggle = page.getByRole("button", { name: "Toggle color theme" });
       await expect(
@@ -43,7 +43,7 @@ for (const theme of ["light", "dark"]) {
       ).toBeHidden();
       const heading = page.getByRole("heading", { level: 1 });
       await expect(heading).toHaveCSS("font-size", "36px");
-      await expect(heading).toHaveCSS("font-family", /Syne/);
+      await expect(heading).toHaveCSS("font-family", /Bricolage Grotesque/);
       const back = page.getByRole("link", { name: /^Back to/ });
       await back.focus();
       await expect(back).toHaveCSS("outline-style", "solid");
@@ -61,12 +61,12 @@ for (const theme of ["light", "dark"]) {
     await page.goto("/blog/draftlens-product-not-demo");
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      theme === "dark" ? "rgb(23, 25, 29)" : "rgb(247, 248, 250)",
+      theme === "dark" ? "rgb(24, 34, 28)" : "rgb(245, 246, 248)",
     );
     await expect(page.locator(".article-prose")).toHaveCSS("max-width", "none");
     await expect(page.locator(".article-prose h2").first()).toHaveCSS(
       "font-family",
-      /Syne/,
+      /Bricolage Grotesque/,
     );
     expect(
       await page.evaluate(
@@ -125,12 +125,12 @@ test("theme controls still work when preference storage is unavailable", async (
   await page.goto("/blog/missing");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(23, 25, 29)",
+    "rgb(24, 34, 28)",
   );
   await page.getByRole("button", { name: "Toggle color theme" }).click();
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(247, 248, 250)",
+    "rgb(245, 246, 248)",
   );
   await expect(page.locator(".lucide-moon")).toBeVisible();
   expect(errors).toEqual([]);

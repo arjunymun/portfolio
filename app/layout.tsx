@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono, Syne } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { site } from "@/lib/site";
 import "./base.css";
-import "./studio.css";
+import "./project-controls.css";
+import "./portfolio-next.css";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -13,10 +14,9 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const syne = Syne({
+const syne = Bricolage_Grotesque({
   variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 

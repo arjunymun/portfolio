@@ -393,10 +393,9 @@ test.describe("static HTML", () => {
     );
     await expect(page.getByTestId("studio-poster")).toBeVisible();
     await expect(page.getByTestId("studio-canvas")).toHaveCount(0);
-    await expect(page.locator("#contact a[href^='mailto:']")).toHaveAttribute(
-      "href",
-      "mailto:arjuny@mun.ca",
-    );
+    await expect(
+      page.getByRole("link", { name: "arjuny@mun.ca", exact: true }),
+    ).toHaveAttribute("href", "mailto:arjuny@mun.ca");
     await page
       .getByTestId("showcase-sideout")
       .getByRole("link", { name: "Read case study" })
@@ -578,6 +577,16 @@ for (const width of [375, 768, 1440, 1920]) {
   }, testInfo) => {
     await page.setViewportSize({ width, height: width < 768 ? 812 : 900 });
     await page.goto("/");
+    await page
+      .getByTestId("studio-poster")
+      .locator("img")
+      .evaluate((image: HTMLImageElement) => image.decode());
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
     if (width >= 768) {
       await expect(page.getByTestId("studio-surface")).toHaveAttribute(
         "data-scene-state",
@@ -586,10 +595,10 @@ for (const width of [375, 768, 1440, 1920]) {
       );
       await page.waitForTimeout(2400);
     }
-    const workLabelBottom = await page
-      .locator(".work-heading > .studio-eyebrow")
-      .evaluate((element) => element.getBoundingClientRect().bottom);
-    expect(workLabelBottom).toBeLessThanOrEqual(page.viewportSize()!.height);
+    const workHeadingTop = await page
+      .locator(".work-introduction h2")
+      .evaluate((element) => element.getBoundingClientRect().top);
+    expect(workHeadingTop).toBeLessThan(page.viewportSize()!.height);
     for (const theme of ["light", "dark"]) {
       await page.evaluate(
         (value) =>
@@ -625,11 +634,15 @@ for (const width of [375, 768, 1440, 1920]) {
         });
       expect(markFits).toBeTruthy();
       if (width < 768) {
+        await page.getByLabel("Navigation menu", { exact: true }).click();
         const resumeRight = await page
           .locator(".studio-mobile-links a")
           .last()
           .evaluate((element) => element.getBoundingClientRect().right);
         expect(resumeRight).toBeLessThanOrEqual(width);
+        await page
+          .getByLabel("Navigation menu", { exact: true })
+          .press("Escape");
       }
       await page.screenshot({
         path: testInfo.outputPath(`${width}-${theme}-text-200.png`),

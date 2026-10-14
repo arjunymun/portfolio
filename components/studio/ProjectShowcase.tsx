@@ -67,7 +67,6 @@ function filmView(view: ShowcaseView, heading: string): FilmView {
 export function ProjectShowcase({
   project,
   views,
-  index,
 }: {
   project: ProjectSummary;
   views: ShowcaseView[];
@@ -174,16 +173,11 @@ export function ProjectShowcase({
     >
       <div className="studio-container">
         <div className="project-topline">
-          <span className="studio-eyebrow">
-            0{index + 1} / {project.kicker}
-          </span>
+          <span className="studio-eyebrow">{project.kicker}</span>
           <span className="project-year">{project.year}</span>
         </div>
         <div className="project-heading-row">
-          <h3>
-            {project.title}
-            <span className="project-title-dot">.</span>
-          </h3>
+          <h3>{project.title}</h3>
           <p>
             {sideout
               ? "The business behind\nthe next great game."
@@ -211,9 +205,6 @@ export function ProjectShowcase({
                 onClick={() => setSelected(i)}
                 onKeyDown={(event) => navigate(event, i)}
               >
-                <span className="tab-number" aria-hidden>
-                  0{i + 1}
-                </span>
                 {item.label}
               </button>
             ))}
@@ -284,7 +275,11 @@ export function ProjectShowcase({
           </div>
           <div className="project-actions">
             {caseStudy ? (
-              <Link className="studio-button" href={caseStudy.href}>
+              <Link
+                className="studio-button"
+                prefetch={false}
+                href={caseStudy.href}
+              >
                 Read case study <ArrowUpRight size={17} />
               </Link>
             ) : null}
