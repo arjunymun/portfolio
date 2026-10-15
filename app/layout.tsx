@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import "./base.css";
 import "./project-controls.css";
 import "./portfolio-next.css";
+import "./spatial-exhibition.css";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",

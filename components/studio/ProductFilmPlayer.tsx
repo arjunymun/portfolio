@@ -88,8 +88,10 @@ export default function ProductFilmPlayer({
           title={playing ? "Pause film" : "Play film"}
           disabled={!cinematic}
           onClick={() => {
-            if (playing) player.current?.pause();
-            else player.current?.play();
+            const current = player.current;
+            if (!current) return;
+            if (current.isPlaying()) current.pause();
+            else current.play();
           }}
         >
           {playing ? <Pause size={18} /> : <Play size={18} />}

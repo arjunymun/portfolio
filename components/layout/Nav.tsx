@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Asterisk, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { site } from "@/lib/site";
+import { MotionToggle } from "@/components/studio/MotionToggle";
 
 export function Nav() {
+  const home = usePathname() === "/";
   return (
     <header className="studio-header">
       <nav className="next-container" aria-label="Main navigation">
@@ -41,6 +44,7 @@ export function Nav() {
               Resume <ArrowUpRight size={14} />
             </a>
             <ThemeToggle />
+            {home && <MotionToggle />}
             <details
               className="mobile-disclosure"
               onKeyDown={(event) => {

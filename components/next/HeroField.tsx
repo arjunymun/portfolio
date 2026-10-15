@@ -3,12 +3,15 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useState } from "react";
+import { SceneBoundary } from "./SceneBoundary";
 import {
   disableCinematicMotion,
   useStudioMotionState,
 } from "../studio/useCinematicMotion";
 
-const KineticScene = dynamic(() => import("./KineticScene"), { ssr: false });
+const ExhibitionScene = dynamic(() => import("./ExhibitionScene"), {
+  ssr: false,
+});
 
 function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
   const [ready, setReady] = useState(false);
@@ -27,13 +30,13 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
         <picture>
           <source
             media="(max-width: 767px)"
-            srcSet="/studio/field-poster-compact.webp"
+            srcSet="/studio/spatial-identity-compact.webp"
           />
           <Image
-            src="/studio/field-poster.webp"
+            src="/studio/spatial-identity.webp"
             alt=""
-            width={1440}
-            height={760}
+            fill
+            sizes="100vw"
             unoptimized
             loading="eager"
             fetchPriority="high"
@@ -41,7 +44,9 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
         </picture>
       </div>
       {mode === "active" && (
-        <KineticScene onReady={onReady} onError={onError} />
+        <SceneBoundary onError={onError}>
+          <ExhibitionScene onReady={onReady} onError={onError} />
+        </SceneBoundary>
       )}
     </div>
   );

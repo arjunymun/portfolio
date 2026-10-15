@@ -211,6 +211,7 @@ test("motion can be paused without losing content and resumed", async ({
       .evaluate((element) => getComputedStyle(element).opacity),
   ).toBe("1");
   await page.getByRole("button", { name: "Resume motion" }).click();
+  await page.locator("#hero").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("studio-surface")).toHaveAttribute(
     "data-scene-state",
     "ready",
@@ -272,12 +273,17 @@ test("the Three.js scene stops rendering offscreen or hidden and wakes on return
   await expect.poll(calls).toBeGreaterThan(hidden);
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  const offscreen = await calls();
+  const heroCanvas = page.getByTestId("studio-canvas");
+  const offscreen = Number(await heroCanvas.getAttribute("data-frame"));
   await page.mouse.move(200, 200);
   await page.waitForTimeout(450);
-  expect(await calls()).toBe(offscreen);
+  // Other chapters now render legitimately; the offscreen hero must still stop.
+  expect(Number(await heroCanvas.getAttribute("data-frame"))).toBe(offscreen);
+  await expect(heroCanvas).toHaveAttribute("data-rendering", "false");
   await page.locator("#hero").scrollIntoViewIfNeeded();
-  await expect.poll(calls).toBeGreaterThan(offscreen);
+  await expect
+    .poll(async () => Number(await heroCanvas.getAttribute("data-frame")))
+    .toBeGreaterThan(offscreen);
 });
 
 test("a missing screen texture falls back to the composed poster", async ({
@@ -572,7 +578,7 @@ test("rapid screenshot changes leave only the current image and stable geometry"
 });
 
 for (const width of [375, 768, 1440, 1920]) {
-  test(`layout and screenshots at ${width}px in both themes`, async ({
+  test(`live hero and paused layout at ${width}px in both themes`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: width < 768 ? 812 : 900 });
@@ -599,6 +605,18 @@ for (const width of [375, 768, 1440, 1920]) {
       .locator(".work-introduction h2")
       .evaluate((element) => element.getBoundingClientRect().top);
     expect(workHeadingTop).toBeLessThan(page.viewportSize()!.height);
+    if (width >= 768) {
+      await page.getByRole("button", { name: "Pause motion" }).click();
+      await expect(page.locator("canvas[data-kind]")).toHaveCount(0);
+    }
+    // Review the complete, paused composition as well as the live hero above.
+    for (const field of await page.locator(".spatial-chapter").all()) {
+      await field.scrollIntoViewIfNeeded();
+      await field
+        .locator("img")
+        .evaluate((image: HTMLImageElement) => image.decode());
+    }
+    await page.locator("#hero").scrollIntoViewIfNeeded();
     for (const theme of ["light", "dark"]) {
       await page.evaluate(
         (value) =>

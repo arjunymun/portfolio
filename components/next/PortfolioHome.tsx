@@ -7,7 +7,8 @@ import {
   Plus,
 } from "lucide-react";
 import { HeroField } from "./HeroField";
-import { MotionToggle } from "../studio/MotionToggle";
+import { SpatialChapter } from "./SpatialChapter";
+import { ExhibitionMotion } from "./ExhibitionMotion";
 import { ProjectShowcase } from "../studio/ProjectShowcase";
 import { capabilityGroups, homepageFlagships } from "@/lib/content";
 import { studioViews } from "@/lib/studio";
@@ -18,6 +19,7 @@ export function PortfolioHome() {
   const posts = getAllPosts().slice(0, 3);
   return (
     <main className="portfolio-next">
+      <ExhibitionMotion />
       <section id="hero" className="kinetic-hero">
         <HeroField />
         <div className="hero-identity next-container">
@@ -56,7 +58,6 @@ export function PortfolioHome() {
                 DraftLens <ArrowUpRight size={15} />
               </Link>
             </div>
-            <MotionToggle />
           </div>
         </div>
       </section>
@@ -109,6 +110,7 @@ export function PortfolioHome() {
             </a>
           </div>
         </div>
+        <SpatialChapter kind="architecture" />
         <div className="capability-rows">
           {capabilityGroups.map((group) => (
             <details key={group.title}>
@@ -133,6 +135,7 @@ export function PortfolioHome() {
         </div>
       </section>
       <section id="proof" className="next-proof">
+        <SpatialChapter kind="proof" />
         <div className="next-container proof-composition">
           <h2>
             Not just
@@ -156,6 +159,7 @@ export function PortfolioHome() {
         className="next-writing next-container"
         aria-labelledby="writing-heading"
       >
+        <SpatialChapter kind="writing" />
         <div className="writing-heading">
           <h2 id="writing-heading">
             Notes from
@@ -200,6 +204,7 @@ export function PortfolioHome() {
               <MoveUpRight size={58} strokeWidth={1.25} />
             </a>
           </div>
+          <SpatialChapter kind="contact" />
           <div className="contact-bottom">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <p>{site.availability}</p>

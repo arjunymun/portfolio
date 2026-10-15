@@ -15,6 +15,9 @@ test("the optional film loads on demand, renders real pixels, and supports playb
   const dialog = page.getByRole("dialog", { name: "Sideout / Product film" });
   const film = page.getByTestId("product-film");
   await expect(dialog).toBeVisible();
+  await expect(
+    page.locator('canvas[data-kind][data-rendering="true"]'),
+  ).toHaveCount(0);
   await expect(film).toHaveAttribute("data-playing", "true", {
     timeout: 15000,
   });

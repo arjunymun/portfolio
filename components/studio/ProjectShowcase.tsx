@@ -25,6 +25,7 @@ import type { ProjectSummary } from "@/lib/content";
 import type { ShowcaseView } from "@/lib/studio";
 import { useCinematicMotion } from "./useCinematicMotion";
 import { StaticProjectMedia } from "./ProjectMedia";
+import { SpatialChapter } from "../next/SpatialChapter";
 import type {
   FilmView,
   SideoutFilmProps,
@@ -184,6 +185,7 @@ export function ProjectShowcase({
               : "A clearer way to\nmake your next draft better."}
           </p>
         </div>
+        <SpatialChapter kind={sideout ? "sideout" : "draftlens"} />
         <div className="showcase-toolbar">
           <div
             role="tablist"
