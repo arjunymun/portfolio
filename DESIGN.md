@@ -35,6 +35,9 @@ customer claims, hardware claims, or evidence of implementation internals.
 - Original Three.js geometry and physical materials, studio environment,
   dynamic shadows and colour-managed output. Screenshot materials bypass tone
   mapping to preserve interface fidelity. Light is reflected, not a glow overlay.
+- The studio environment is prefiltered once, exported losslessly and decoded
+  once per page. Every renderer owns its GPU texture and disposes it independently.
+  The original 256px lighting resolution and half-float values are preserved.
 - Procedural brushed-metal roughness/bump maps and anisotropic highlights carry
   material detail. Thin monogram layers share geometry. Half-resolution glass
   transmission reduces framebuffer work without removing real transmission.
@@ -46,6 +49,10 @@ customer claims, hardware claims, or evidence of implementation internals.
 - Desktop rendering capped at 40fps and DPR 1.5. Chapter renderers mount only near
   the viewport and dispose when distant. Hidden, offscreen and modal-occluded
   rendering stops. Distant contexts are explicitly released.
+- Sustained slow frames reduce drawing-buffer resolution, down to DPR 0.6, with
+  gradual recovery after stable rendering. Geometry, shadows, lighting resolution,
+  textures, camera framing and HTML text do not change. Initial shader warm-up
+  and isolated long frames are ignored; hidden/offscreen gaps reset calibration.
 - A global pause control, immediate exported stills, phone/reduced-motion/no-JS
   paths and WebGL/asset failure recovery are part of the experience.
 - Static posters are rendered from the actual authored scenes. Originals and the
@@ -61,8 +68,10 @@ checked against the installed package and official documentation.
 
 The earlier research shortlist remains Frontend Design, Impeccable and Silk's
 motion catalog. Existing Motion/Three/Next.js remain the stack. No new installer,
-backend, framework migration, deployment or commit is part of this iteration.
+backend or framework migration is introduced. Local commits were subsequently
+authorized on October 15; pushes and deployment remain unauthorized.
 
 The earlier mobile Lighthouse 94 / LCP 3.11s result describes the preceding
-version, not this heavier implementation. New measurements are required. A 9/10
+version, not this heavier implementation. Current measurements and remaining
+gates are recorded in `docs/portfolio-local-review.md`. A 9/10
 visual score is the user's judgment, never an assertion from passing tests.

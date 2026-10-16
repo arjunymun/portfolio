@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useState } from "react";
+import { preload } from "react-dom";
 import { SceneBoundary } from "./SceneBoundary";
 import {
   disableCinematicMotion,
@@ -40,6 +41,7 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
             unoptimized
             loading="eager"
             fetchPriority="high"
+            decoding="sync"
           />
         </picture>
       </div>
@@ -53,6 +55,16 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
 }
 
 export function HeroField() {
+  preload("/studio/spatial-identity-compact.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(max-width: 767px)",
+  });
+  preload("/studio/spatial-identity.webp", {
+    as: "image",
+    fetchPriority: "high",
+    media: "(min-width: 768px)",
+  });
   const mode = useStudioMotionState();
   return <Field key={mode} mode={mode} />;
 }

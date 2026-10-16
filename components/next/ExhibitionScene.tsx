@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { loadStudioLighting } from "./studio-lighting";
+import { createRenderBudget } from "./render-budget";
 import {
   createExhibitionModel,
   type ExhibitionModel,
@@ -36,7 +37,9 @@ export default function ExhibitionScene({
       onError();
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    let pixelRatio = Math.min(devicePixelRatio, 1.5);
+    const budget = createRenderBudget(pixelRatio);
+    renderer.setPixelRatio(pixelRatio);
     renderer.transmissionResolutionScale = 0.5;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -48,17 +51,13 @@ export default function ExhibitionScene({
       kind === "identity" ? "studio-canvas" : `canvas-${kind}`;
     canvas.dataset.frame = "0";
     canvas.dataset.kind = kind;
+    canvas.dataset.pixelRatio = pixelRatio.toFixed(2);
     element.appendChild(canvas);
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(exhibitionGround[kind]);
     const camera = new THREE.OrthographicCamera(-7, 7, 4, -4, 0.1, 80);
-    const environment = new RoomEnvironment();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const environmentMap = pmrem.fromScene(environment, 0.025);
-    scene.environment = environmentMap.texture;
+    let environmentMap: THREE.DataTexture | undefined;
     scene.environmentIntensity = 0.75;
-    environment.dispose();
-    pmrem.dispose();
     let disposed = false,
       loaded = 0,
       visible = true,
@@ -96,7 +95,7 @@ export default function ExhibitionScene({
         fail,
       );
     } catch (error) {
-      environmentMap.dispose();
+      environmentMap?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
@@ -164,6 +163,10 @@ export default function ExhibitionScene({
     });
     const size = projected.getSize(new THREE.Vector3());
     const projectedCenter = projected.getCenter(new THREE.Vector3());
+    function resetFrameClock() {
+      previous = 0;
+      budget.reset();
+    }
     function resize() {
       const { width, height } = element!.getBoundingClientRect();
       if (!width || !height) return;
@@ -183,11 +186,23 @@ export default function ExhibitionScene({
       frame = 0;
       if (disposed || !visible || document.hidden || modalOpen) {
         canvas.dataset.rendering = "false";
-        previous = 0;
+        resetFrameClock();
+        return;
+      }
+      if (!environmentMap || loaded !== model.assets) {
+        resetFrameClock();
         return;
       }
       frame = requestAnimationFrame(draw);
       if (previous && now - previous < 1000 / 40) return;
+      if (previous) {
+        const nextRatio = budget.sample(now - previous);
+        if (nextRatio !== pixelRatio) {
+          pixelRatio = nextRatio;
+          renderer.setPixelRatio(pixelRatio);
+          canvas.dataset.pixelRatio = pixelRatio.toFixed(2);
+        }
+      }
       elapsed += previous ? Math.min((now - previous) / 1000, 0.1) : 1 / 40;
       previous = now;
       const entrance = Math.pow(1 - Math.min(elapsed / 2, 1), 3);
@@ -235,7 +250,7 @@ export default function ExhibitionScene({
       if (document.hidden) {
         cancelAnimationFrame(frame);
         frame = 0;
-        previous = 0;
+        resetFrameClock();
         canvas.dataset.rendering = "false";
       } else wake();
     }
@@ -251,7 +266,7 @@ export default function ExhibitionScene({
       else {
         cancelAnimationFrame(frame);
         frame = 0;
-        previous = 0;
+        resetFrameClock();
         canvas.dataset.rendering = "false";
       }
     });
@@ -261,7 +276,7 @@ export default function ExhibitionScene({
       if (modalOpen) {
         cancelAnimationFrame(frame);
         frame = 0;
-        previous = 0;
+        resetFrameClock();
         canvas.dataset.rendering = "false";
       } else wake();
     });
@@ -275,6 +290,17 @@ export default function ExhibitionScene({
     window.addEventListener("scroll", updateScroll, { passive: true });
     document.addEventListener("visibilitychange", visibility);
     canvas.addEventListener("webglcontextlost", lost);
+    loadStudioLighting()
+      .then((texture) => {
+        if (disposed) {
+          texture.dispose();
+          return;
+        }
+        environmentMap = texture;
+        scene.environment = texture;
+        wake();
+      })
+      .catch(fail);
     resize();
     return () => {
       disposed = true;
@@ -303,7 +329,7 @@ export default function ExhibitionScene({
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
       model.textures.forEach((texture) => texture.dispose());
-      environmentMap.dispose();
+      environmentMap?.dispose();
       key.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
