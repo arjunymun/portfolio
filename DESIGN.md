@@ -29,7 +29,9 @@ customer claims, hardware claims, or evidence of implementation internals.
 - Charcoal hero and proof stages, silver/ceramic materials, coral internal parts,
   mint Sideout, cool paper DraftLens, and coral contact. No decorative particles,
   space backdrop, stock laptop, sound, cursor replacement or loading gate.
-- Bricolage Grotesque display and DM Sans text; fixed responsive type, no tracking.
+- Bricolage Grotesque display and DM Sans text; fixed responsive rem sizes, no
+  tracking. Display type follows the reader's text-size setting. Enlarged text
+  reflows, and the hero grows rather than clipping its actions or covering art.
 - Full-bleed, unframed stages with text in separate layout regions. Product
   screenshot tabs, dialogs and case-study links remain usable HTML.
 - Original Three.js geometry and physical materials, studio environment,
@@ -57,6 +59,8 @@ customer claims, hardware claims, or evidence of implementation internals.
   paths and WebGL/asset failure recovery are part of the experience.
 - Static posters are rendered from the actual authored scenes. Originals and the
   previous design are preserved in the local review snapshots.
+- Hero AVIF exports reduce transfer size while keeping the WebP compatibility
+  sources. Format-aware, viewport-specific preloads select just one hero image.
 
 ## References and Scope
 

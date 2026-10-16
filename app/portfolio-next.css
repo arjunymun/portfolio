@@ -77,6 +77,8 @@ button {
 }
 .portfolio-next :is(h1, h2, h3) {
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .portfolio-next section {
   scroll-margin-top: 80px;
@@ -275,7 +277,7 @@ button {
 .hero-identity h1 {
   min-width: 0;
   flex: 1;
-  font-size: 112px;
+  font-size: 7rem;
   line-height: 0.98;
   font-weight: 550;
   animation: identity-settle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -294,6 +296,8 @@ button {
 }
 .hero-availability {
   max-width: 170px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   gap: 10px;
   align-items: baseline;
@@ -393,7 +397,7 @@ button {
 .about-introduction h2,
 .proof-composition h2,
 .writing-heading h2 {
-  font-size: 64px;
+  font-size: 4rem;
   line-height: 1.03;
   font-weight: 500;
 }
@@ -450,7 +454,7 @@ button {
   margin-bottom: 40px;
 }
 .project-heading-row h3 {
-  font-size: 96px;
+  font-size: 6rem;
   line-height: 1;
   font-weight: 500;
 }
@@ -748,7 +752,7 @@ button {
   gap: 60px;
 }
 .contact-heading h2 {
-  font-size: 112px;
+  font-size: 7rem;
   line-height: 0.98;
 }
 .contact-round {
@@ -819,10 +823,10 @@ button {
 }
 .editorial-index-heading h1,
 .case-hero h1 {
-  font-size: 80px;
+  font-size: 5rem;
 }
 .editorial-article-heading h1 {
-  font-size: 64px;
+  font-size: 4rem;
   max-width: 1050px;
 }
 .studio-editorial .studio-button {
@@ -852,7 +856,7 @@ button {
 @media (min-width: 1700px) {
   .hero-identity h1,
   .contact-heading h2 {
-    font-size: 128px;
+    font-size: 8rem;
   }
 }
 @media (max-width: 1199px) {
@@ -861,7 +865,7 @@ button {
     width: calc(100% - 64px);
   }
   .hero-identity h1 {
-    font-size: 88px;
+    font-size: 5.5rem;
   }
   .hero-availability {
     max-width: 140px;
@@ -876,7 +880,7 @@ button {
     gap: 16px;
   }
   .project-heading-row h3 {
-    font-size: 80px;
+    font-size: 5rem;
   }
   .project-summary-grid {
     gap: 32px;
@@ -885,14 +889,14 @@ button {
   .about-introduction h2,
   .proof-composition h2,
   .writing-heading h2 {
-    font-size: 52px;
+    font-size: 3.25rem;
   }
   .about-introduction,
   .proof-composition {
     gap: 50px;
   }
   .contact-heading h2 {
-    font-size: 96px;
+    font-size: 6rem;
   }
 }
 @media (max-height: 650px) and (min-width: 768px) {
@@ -904,7 +908,7 @@ button {
     padding-top: 22px;
   }
   .hero-identity h1 {
-    font-size: 72px;
+    font-size: 4.5rem;
   }
   .hero-introduction {
     padding-bottom: 22px;
@@ -939,7 +943,7 @@ button {
     gap: 20px;
   }
   .hero-identity h1 {
-    font-size: 72px;
+    font-size: 4.5rem;
   }
   .hero-copy .hero-role {
     font-size: 1.4375rem;
@@ -1038,7 +1042,7 @@ button {
     padding-top: 24px;
   }
   .hero-identity h1 {
-    font-size: 52px;
+    font-size: 3.25rem;
     line-height: 1.05;
     animation: identity-mobile 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -1095,7 +1099,7 @@ button {
   .about-introduction h2,
   .proof-composition h2,
   .writing-heading h2 {
-    font-size: 42px;
+    font-size: 2.625rem;
   }
   .work-introduction > p {
     grid-row: 2;
@@ -1120,7 +1124,7 @@ button {
     margin-bottom: 26px;
   }
   .project-heading-row h3 {
-    font-size: 58px;
+    font-size: 3.625rem;
   }
   .project-heading-row > p {
     font-size: 1.5625rem;
@@ -1253,7 +1257,7 @@ button {
     gap: 20px;
   }
   .contact-heading h2 {
-    font-size: 58px;
+    font-size: 3.625rem;
   }
   .contact-round {
     width: 72px;
@@ -1285,7 +1289,7 @@ button {
   }
   .editorial-index-heading h1,
   .case-hero h1 {
-    font-size: 52px;
+    font-size: 3.25rem;
   }
   .editorial-article-heading h1 {
     font-size: 2.25rem;

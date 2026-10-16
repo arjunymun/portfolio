@@ -15,6 +15,11 @@ contact links remain accessible without requiring the 3D runtime. Phones below
 768px, reduced-motion visitors and renderer/module failures receive static art.
 All seven chapters have wide and compact posters exported from the real scene.
 
+Latest checkpoint: 67 tests pass independently on native and software rendering;
+lint, standalone TypeScript, Motion Studio checks and the 11-page production build
+pass. Mobile Lighthouse is 93 with 3.179s LCP and zero CLS. The 2.5s LCP target
+is not met; the goal is not being marked complete on the strength of test counts.
+
 The renderer caps DPR at 1.5 and rendering at 40fps. This is a cap, not a measured
 frame-rate guarantee. It stops offscreen, in hidden tabs and behind open dialogs.
 Distant scenes release GPU contexts explicitly; shared geometry is batched and
@@ -88,7 +93,7 @@ repeated identity fins are instanced. A persistent header control pauses motion.
   pure controller checks and 51 browser cases. No original timeout or assertion
   was relaxed. A subsequent fractional-DPR rounding guard adds a fifth controller
   test; all nine controller/delivery checks pass on the latest production build.
-  The complete 56-test suite has not yet been rerun after that narrow guard.
+  The later current-suite evidence below includes that narrow guard.
 - Evidence: `test-results/performance-lighting-red-oct15/`,
   `test-results/performance-lighting-green-oct15/`,
   `test-results/performance-preload-red-oct15/`,
@@ -114,6 +119,47 @@ Regenerate the lighting with `node scripts/bake-studio-lighting.mjs`. The helper
 uses installed Three.js exporters, verifies exact half-float equality, writes
 the runtime asset/license and closes its temporary localhost server and GPU.
 
+### Mobile Delivery And Enlarged Text
+
+- The original native PNG captures now also produce AVIF hero assets: compact
+  16,478 bytes versus 25,816 WebP bytes (36% smaller), wide 25,481 versus 51,886
+  bytes (51% smaller). Side-by-side bitmap inspection retained the authored
+  composition, material edges and real screenshots. Neither WebP nor source PNGs
+  were overwritten. Regenerate with `node scripts/prepare-hero-posters.mjs`
+  after exporting the native captures with `scripts/capture-exhibition.mjs`.
+- AVIF picture sources and type/media-specific preloads avoid double downloads.
+  A fresh regression failed before the format was selected and passed afterward.
+  A separate compatibility check forces the unsupported-format picture choice
+  at phone and desktop sizes and proves the WebP fallback still decodes.
+- Twenty fixed-pixel display sizes are now equivalent rem sizes: normal viewing
+  is unchanged, but the name, project titles and editorial headings honor text
+  enlargement. Long text reflows within its track. The hero's viewport-sized
+  minimum remains, but its intrinsic height can grow for enlarged content.
+- Five new red cases reproduced headings remaining at their original sizes.
+  The new ten-case matrix checks both themes at 375, 768, 935, 1440 and 1920px:
+  display type, role and action labels actually double; text stays in bounds;
+  header controls, artwork and actions do not overlap; project tabs still work.
+  This is a text-size test, not a claim to have simulated browser pinch zoom.
+- Fresh root ESLint, standalone TypeScript, Motion Studio ESLint/TypeScript,
+  scoped Prettier and the production build pass. All 11 pages are generated.
+  The complete current native suite passes 67 tests in 2.4 minutes, including
+  all earlier cases, five controller tests and the stronger text-size matrix.
+  The complete current software-renderer suite independently passes all 67 tests
+  in 6.4 minutes. Its hero pointer/context-loss case takes 26.6 seconds against
+  the original 45-second deadline; the chapter journey takes 1.4 minutes against
+  the original 180-second deadline. No deadline or original assertion changed.
+- New evidence: `test-results/hero-avif-red-oct15/`,
+  `test-results/text-resize-red-oct15/`, `test-results/mobile-text-green-oct15/`
+  `test-results/browser-text-modern-native-oct15/` and
+  `test-results/browser-text-modern-software-oct15/`.
+- Two bounded delivery experiments were rejected and removed. Embedding the
+  complete phone AVIF in HTML increased the compressed document from 14,407 to
+  49,562 bytes and regressed LCP to 3.392s. Next's experimental global CSS
+  inlining produced a 56,927-byte document and 3.367s LCP. Neither experiment
+  remains in the runtime or configuration; original reports are retained as
+  `lighthouse-spatial-inline-oct15.json` and
+  `lighthouse-spatial-inline-css-oct15.json` under `test-results/`.
+
 ## Latest Mobile Lab Result
 
 Lighthouse 13.5.0 against the production localhost server, October 15,
@@ -125,23 +171,28 @@ default simulated mobile throttling. These are lab measurements, not field data.
 | Accessibility       |    100 |
 | Best practices      |    100 |
 | SEO                 |    100 |
-| LCP                 | 3.258s |
-| FCP                 | 1.069s |
-| Total blocking time |   57ms |
+| LCP                 | 3.179s |
+| FCP                 | 1.060s |
+| Total blocking time |   49ms |
 | CLS                 |      0 |
-| Host CPU benchmark  |   2783 |
+| Host CPU benchmark  |   2801 |
 
 This run meets the >=90 performance target but not the <=2.5s LCP target. The
 earlier 84 / 3.659s result had a host CPU benchmark of 856; the intermediate
 synchronous-decoding run scored 93 / 3.253s with a benchmark of 2589. Do not
 attribute the entire score change to code when host conditions differ. The
-new media-specific preload moves simulated resource-load delay from 544 to
-455ms. Original reports and traces are retained:
+earlier WebP media-specific preload experiment moved simulated resource-load
+delay from 544 to 455ms. The pre-AVIF delivery run scored 93 / 3.258s with a
+benchmark of 2783, close to this final run's 2801. Original reports and traces
+are retained:
 
 - `test-results/lighthouse-spatial-final-oct15.json`: before this follow-up.
 - `test-results/lighthouse-spatial-decoding-oct15.json`: baked lighting and decoding.
 - `test-results/lighthouse-spatial-preload-oct15.json`: initial preload experiment.
-- `test-results/lighthouse-spatial-delivery-oct15.json`: latest production build.
+- `test-results/lighthouse-spatial-delivery-oct15.json`: pre-AVIF delivery build.
+- `test-results/lighthouse-spatial-avif-oct15.json`: initial AVIF experiment.
+- `test-results/lighthouse-spatial-text-modern-final-oct15.json`: final retained
+  production build, measured alone after both complete browser runs.
 
 ## Deferred Commit Timeline
 
@@ -171,23 +222,28 @@ No environment files, local logs, dependency folders, build output or browser
 traces belong in the commits. Source-controlled WebP previews are intentional
 runtime assets, not build artifacts. Nothing is pushed or deployed.
 
+Follow-up commits use actual October 15 author and committer timestamps:
+`bd9d25f` caches studio lighting and adapts frame pressure; `8a33fad` delivers
+smaller hero artwork with format-aware fallbacks. Enlarged-text fixes and this
+verification record are a separate current-dated milestone, not backdated work.
+
 ## Active Goal And Follow-Up
 
-The graphics-led portfolio goal is active. The thread heartbeat
+The graphics-led portfolio goal remains unfinished. The thread heartbeat
 `resume-graphics-led-portfolio` checks every three hours and inspects account
 usage before resuming unfinished approved work. It does not bypass usage limits,
 invent daily Git activity, push or deploy. Notifications are limited to meaningful
 completion, material failure or a decision requiring the owner.
 
-Next work: investigate remaining initial mobile rendering/network cost from
-retained traces, then run the current complete suite on both renderer profiles.
-The current 200% screenshots enlarge the root font, not every fixed-pixel display
-heading: a direct audit found the mobile name remains 52px and the desktop name
-104px while the role and action text double. Strengthen actual enlarged-text or
-browser-zoom verification before treating the full zoom gate as proven. Evidence:
-`test-results/text-zoom-audit-oct15.json`. This is a coverage limitation, not proof
-that browser zoom itself is broken. Keep the functioning 3D experience and
-accessible fallbacks; do not disable checks or claim the LCP gate is met.
+Next work: address or obtain owner acceptance of the remaining LCP target gap.
+A single preference question asks whether visual review or another focused
+loading-performance pass should come next. The LCP target is not silently waived.
+The former root-font coverage limitation is fixed: the mobile name now enlarges
+from 52 to 104px, the desktop name from 104 to 208px, and all display headings
+are checked for enlargement and reflow. The earlier audit remains at
+`test-results/text-zoom-audit-oct15.json` for provenance, not as the current result.
+Keep the functioning 3D experience and accessible fallbacks; do not disable checks
+or claim the LCP target is met while its measured result remains above 2.5s.
 The owner's visual assessment remains separate from automated test scores.
 
 Native verification command (Windows only):
