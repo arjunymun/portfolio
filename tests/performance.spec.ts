@@ -9,7 +9,7 @@ test("the critical phone poster decodes with the initial paint without 3D lighti
   page.on("request", (request) => {
     if (request.url().endsWith("studio-environment.exr"))
       lighting.push(request.url());
-    if (request.url().endsWith("/spatial-identity.webp"))
+    if (/\/spatial-identity\.(webp|avif)$/.test(request.url()))
       widePosters.push(request.url());
   });
   await page.goto("/");
@@ -19,13 +19,56 @@ test("the critical phone poster decodes with the initial paint without 3D lighti
   await expect(poster).toHaveAttribute("decoding", "sync");
   await expect(
     page.locator(
-      'head link[rel="preload"][as="image"][href="/studio/spatial-identity-compact.webp"]',
+      'head link[as="image"][type="image/avif"][href="/studio/spatial-identity-compact.avif"]',
     ),
   ).toHaveCount(1);
   await poster.evaluate((image: HTMLImageElement) => image.decode());
+  expect(
+    await poster.evaluate((image: HTMLImageElement) => image.currentSrc),
+  ).toMatch(/spatial-identity-compact\.avif$/);
+  await expect(
+    page.locator('head link[as="image"][href$=".webp"]'),
+  ).toHaveCount(0);
   expect(lighting).toEqual([]);
   expect(widePosters).toEqual([]);
   await expect(page.locator("canvas[data-kind]")).toHaveCount(0);
+});
+
+test("static hero retains modern and legacy artwork at phone and desktop sizes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const poster = page.getByTestId("studio-poster").locator("img");
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    const modern = await poster.evaluate(
+      (image: HTMLImageElement) => image.currentSrc,
+    );
+    expect(modern).toMatch(
+      width === 375
+        ? /spatial-identity-compact\.avif$/
+        : /spatial-identity\.avif$/,
+    );
+    // Emulate picture's unsupported-format choice without removing the fallback.
+    await page
+      .getByTestId("studio-poster")
+      .locator('source[type="image/avif"]')
+      .evaluateAll((sources) => sources.forEach((source) => source.remove()));
+    await expect
+      .poll(() =>
+        poster.evaluate((image: HTMLImageElement) => image.currentSrc),
+      )
+      .toMatch(
+        width === 375
+          ? /spatial-identity-compact\.webp$/
+          : /spatial-identity\.webp$/,
+      );
+    await poster.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(poster).toBeVisible();
+    await expect(page.locator("canvas[data-kind]")).toHaveCount(0);
+  }
 });
 
 test("prefiltered studio lighting is fetched once across chapter reinitialization", async ({

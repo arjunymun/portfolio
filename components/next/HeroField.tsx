@@ -31,6 +31,16 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
         <picture>
           <source
             media="(max-width: 767px)"
+            type="image/avif"
+            srcSet="/studio/spatial-identity-compact.avif"
+          />
+          <source
+            media="(min-width: 768px)"
+            type="image/avif"
+            srcSet="/studio/spatial-identity.avif"
+          />
+          <source
+            media="(max-width: 767px)"
             srcSet="/studio/spatial-identity-compact.webp"
           />
           <Image
@@ -55,13 +65,15 @@ function Field({ mode }: { mode: "active" | "static" | "unavailable" }) {
 }
 
 export function HeroField() {
-  preload("/studio/spatial-identity-compact.webp", {
+  preload("/studio/spatial-identity-compact.avif", {
     as: "image",
+    type: "image/avif",
     fetchPriority: "high",
     media: "(max-width: 767px)",
   });
-  preload("/studio/spatial-identity.webp", {
+  preload("/studio/spatial-identity.avif", {
     as: "image",
+    type: "image/avif",
     fetchPriority: "high",
     media: "(min-width: 768px)",
   });
