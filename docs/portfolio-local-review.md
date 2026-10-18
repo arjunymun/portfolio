@@ -1,6 +1,6 @@
 # Portfolio Local Review
 
-Updated October 15, 2026, America/Denver. Preview: http://127.0.0.1:3100/.
+Updated October 18, 2026, UTC. Preview: http://127.0.0.1:3100/.
 
 ## Current Delivery
 
@@ -15,15 +15,53 @@ contact links remain accessible without requiring the 3D runtime. Phones below
 768px, reduced-motion visitors and renderer/module failures receive static art.
 All seven chapters have wide and compact posters exported from the real scene.
 
-Latest checkpoint: 67 tests pass independently on native and software rendering;
+Previous October 15 checkpoint: 67 tests passed on native and software rendering;
 lint, standalone TypeScript, Motion Studio checks and the 11-page production build
-pass. Mobile Lighthouse is 93 with 3.179s LCP and zero CLS. The 2.5s LCP target
-is not met; the goal is not being marked complete on the strength of test counts.
+passed. That mobile Lighthouse baseline was 93 with 3.179s LCP and zero CLS.
+It is not a new measurement of the palette update below. The 2.5s LCP target
+remains open; the goal is not being marked complete from test counts alone.
 
 The renderer caps DPR at 1.5 and rendering at 40fps. This is a cap, not a measured
 frame-rate guarantee. It stops offscreen, in hidden tabs and behind open dialogs.
 Distant scenes release GPU contexts explicitly; shared geometry is batched and
 repeated identity fins are instanced. A persistent header control pauses motion.
+
+## Neutral Palette
+
+The owner's October 18 feedback rejected the green page backgrounds. Dark mode
+now uses graphite, light mode uses porcelain, and Sideout's surrounding section
+uses charcoal rather than forest green. Its gallery and 3D scene sit on silver-grey.
+Proof and writing grounds are neutral too. Coral contact and cool-paper DraftLens
+remain distinct; real project interfaces and the emerald court are not recoloured.
+
+Six wide/compact posters were exported from the updated native-rendered scenes.
+Original captures remain intact under `test-results/spatial-exhibition/`; new
+captures are under `test-results/neutral-palette-oct18/`. Selective exports avoid
+changing unaffected chapters. The export helper now avoids enlarging native
+frames and uses Lanczos2 reduction: the previous resize path shifted boundary
+pixels, while native canvas pixels were correct. Live/poster corner colours are
+checked within five channel levels to allow WebP compression, not a green tint.
+
+The new checks cover both themes at 375 and 1440px, exact neutral surface colours,
+five text/surface contrast pairs at >=4.5:1, all six static poster grounds and the
+three changed live scene backgrounds. Existing strict colour expectations now
+name the new palette; no original deadline, interaction or lifecycle assertion
+is removed. Geometry, animation, framing and product content are unchanged.
+
+October 18 verification: all 73 native-GPU tests passed in 2.5 minutes. A focused
+23-test software-renderer run passed in 52.3 seconds, covering palette pixels,
+shared loading/theme behaviour and 200% text reflow. This is not a fresh full-suite
+software run. Root ESLint, standalone TypeScript, scoped Prettier and the 11-page
+production build also passed. Desktop dark and phone light captures were visually
+reviewed, and the owner's browser was refreshed to the neutral production build.
+No new mobile performance result is claimed for this colour-only update.
+
+Evidence: `test-results/palette-red-oct18/`,
+`test-results/palette-final-green-oct18/` and
+`test-results/browser-neutral-native-final-oct18/`, plus
+`test-results/palette-software-oct18/`. The first complete native attempt retained
+one old green RGB expectation in the storage-unavailable theme test (72 passed,
+one failed); that exact colour expectation was updated before the clean full run.
 
 ## Verification
 
@@ -160,7 +198,7 @@ the runtime asset/license and closes its temporary localhost server and GPU.
   `lighthouse-spatial-inline-oct15.json` and
   `lighthouse-spatial-inline-css-oct15.json` under `test-results/`.
 
-## Latest Mobile Lab Result
+## Mobile Lab Baseline
 
 Lighthouse 13.5.0 against the production localhost server, October 15,
 default simulated mobile throttling. These are lab measurements, not field data.
@@ -235,9 +273,10 @@ usage before resuming unfinished approved work. It does not bypass usage limits,
 invent daily Git activity, push or deploy. Notifications are limited to meaningful
 completion, material failure or a decision requiring the owner.
 
-Next work: address or obtain owner acceptance of the remaining LCP target gap.
-A single preference question asks whether visual review or another focused
-loading-performance pass should come next. The LCP target is not silently waived.
+The owner chose visual review first and then requested the neutral palette above.
+Review the updated localhost appearance before another performance-tuning pass.
+The remaining LCP target gap is neither resolved nor silently waived by this
+visual change. The older 44-second walkthrough shows the pre-palette version.
 The former root-font coverage limitation is fixed: the mobile name now enlarges
 from 52 to 104px, the desktop name from 104 to 208px, and all display headings
 are checked for enlargement and reflow. The earlier audit remains at

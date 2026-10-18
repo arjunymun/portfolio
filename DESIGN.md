@@ -26,8 +26,11 @@ customer claims, hardware claims, or evidence of implementation internals.
 
 ## System
 
-- Charcoal hero and proof stages, silver/ceramic materials, coral internal parts,
-  mint Sideout, cool paper DraftLens, and coral contact. No decorative particles,
+- Neutral graphite dark mode, porcelain light mode, charcoal hero/proof stages,
+  silver-grey Sideout and writing grounds, cool paper DraftLens, and coral contact.
+  The owner rejected green page backgrounds on October 18, 2026 (UTC). Emerald
+  stays in the actual Sideout court and focused product accents, not page washes.
+  Silver/ceramic materials and coral internal parts remain. No decorative particles,
   space backdrop, stock laptop, sound, cursor replacement or loading gate.
 - Bricolage Grotesque display and DM Sans text; fixed responsive rem sizes, no
   tracking. Display type follows the reader's text-size setting. Enlarged text

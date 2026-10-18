@@ -27,7 +27,7 @@
   }
 }
 .kinetic-hero :is(a, button):focus-visible {
-  outline-color: #c7f34b;
+  outline-color: #ffad96;
 }
 .kinetic-hero .name-period {
   color: #ff7859;
@@ -42,17 +42,17 @@
   color: #b0bcc6;
 }
 .kinetic-hero .next-action {
-  background: #f1f5ed;
-  color: #17211c;
+  background: #f4f4f5;
+  color: #19191d;
 }
 .kinetic-hero .next-action:hover {
-  background: #c7f34b;
+  background: #ffb09a;
 }
 .kinetic-hero .hero-motion-toggle {
   border-color: #76828b;
 }
 .kinetic-hero .hero-motion-toggle:hover {
-  color: #18221c;
+  color: #19191d;
 }
 .field-shell {
   min-height: 230px;
@@ -99,8 +99,8 @@
   margin-bottom: 40px;
 }
 .showcase-sideout {
-  --stage-background: #c9ddc8;
-  --stage-ink: #234131;
+  --stage-background: #e5e5e8;
+  --stage-ink: #43434c;
 }
 .showcase-sideout .showcase-stage {
   box-shadow: none;
@@ -114,17 +114,17 @@
 }
 .next-proof {
   padding-top: 0;
-  background: #111a1d;
-  color: #f0f3ed;
+  background: #171719;
+  color: #f4f4f5;
 }
 .proof-composition {
   padding-top: 26px;
 }
 .proof-composition > div > a {
-  border-color: #50636a;
+  border-color: #55555f;
 }
 .next-proof :is(a, button):focus-visible {
-  outline-color: #c7f34b;
+  outline-color: #ffad96;
 }
 .next-writing {
   padding-top: 0;

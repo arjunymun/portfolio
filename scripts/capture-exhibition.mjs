@@ -3,8 +3,9 @@ import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3101";
-const output = "test-results/spatial-exhibition";
-const kinds = [
+const output =
+  process.env.EXHIBITION_CAPTURE_DIR ?? "test-results/spatial-exhibition";
+const allKinds = [
   "identity",
   "sideout",
   "draftlens",
@@ -13,6 +14,13 @@ const kinds = [
   "writing",
   "contact",
 ];
+const requested = process.argv
+  .find((argument) => argument.startsWith("--kinds="))
+  ?.slice(8)
+  .split(",");
+if (requested?.some((kind) => !allKinds.includes(kind)))
+  throw new Error("Unknown exhibition kind requested for capture.");
+const kinds = requested ?? allKinds;
 await mkdir(output, { recursive: true });
 const hardware =
   process.argv.includes("--hardware") && process.platform === "win32";
@@ -61,7 +69,11 @@ try {
         if (Math.max(...stats.channels.map((channel) => channel.stdev)) < 12)
           throw new Error(`${kind} rendered blank`);
         await sharp(frame)
-          .resize({ width: suffix ? 720 : 1600 })
+          .resize({
+            width: suffix ? 720 : 1600,
+            withoutEnlargement: true,
+            kernel: "lanczos2",
+          })
           .webp({ quality: suffix ? 82 : 87 })
           .toFile(`public/studio/spatial-${kind}${suffix}.webp`);
         console.log(
@@ -99,7 +111,7 @@ try {
         }),
       );
       if (width === 1440 || width === 375) {
-        for (const kind of kinds.slice(1)) {
+        for (const kind of kinds.filter((kind) => kind !== "identity")) {
           const chapter = page.getByTestId(`spatial-${kind}`);
           await chapter.scrollIntoViewIfNeeded();
           if (width >= 768)

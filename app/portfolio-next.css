@@ -1,39 +1,40 @@
 :root {
-  --background: #f5f6f8;
-  --background-muted: #e5e9e0;
+  --background: #f5f5f6;
+  --background-muted: #e8e8eb;
   --background-strong: #ffffff;
-  --foreground: #17211c;
-  --foreground-soft: #46534a;
-  --foreground-muted: #5d685f;
+  --foreground: #19191d;
+  --foreground-soft: #54545d;
+  --foreground-muted: #66666f;
   --panel: #ffffff;
   --panel-strong: #ffffff;
-  --border: #cad1c7;
-  --border-strong: #8d9a8d;
-  --accent: #254e38;
-  --accent-strong: #173c28;
-  --accent-soft: #dfff5260;
+  --border: #d5d5db;
+  --border-strong: #92929d;
+  --accent: #242429;
+  --accent-strong: #17171b;
+  --accent-soft: #ffe2db;
   --warm: #a3442e;
-  --acid: #dfff52;
+  --acid: #ffb09a;
 }
 .dark {
-  --background: #18221c;
-  --background-muted: #253129;
-  --background-strong: #2a372d;
-  --foreground: #f1f3ed;
-  --foreground-soft: #c6d0c4;
-  --foreground-muted: #a9b7a5;
-  --panel: #253129;
-  --panel-strong: #2a372d;
-  --border: #425345;
-  --border-strong: #7f9480;
-  --accent: #dfff52;
-  --accent-strong: #e0ff7c;
+  --background: #141416;
+  --background-muted: #202024;
+  --background-strong: #2a2a30;
+  --foreground: #f4f4f5;
+  --foreground-soft: #c6c6cc;
+  --foreground-muted: #aaaab4;
+  --panel: #202024;
+  --panel-strong: #2a2a30;
+  --border: #38383f;
+  --border-strong: #71717e;
+  --accent: #ffad96;
+  --accent-strong: #ffc2b1;
+  --accent-soft: #ffad9620;
   --warm: #f5aa90;
 }
 html {
   scroll-padding-top: 90px;
   scrollbar-width: thin;
-  scrollbar-color: #7e8a77 var(--background);
+  scrollbar-color: #85858f var(--background);
 }
 body {
   background: var(--background);
@@ -60,7 +61,7 @@ button {
 }
 ::selection {
   background: var(--acid);
-  color: #17211c;
+  color: #19191d;
 }
 .next-container,
 .studio-container {
@@ -223,11 +224,11 @@ button {
   height: calc(100svh - 176px);
   max-height: 860px;
   overflow: hidden;
-  background: #f5f6f8;
-  color: #17211c;
+  background: #f5f5f6;
+  color: #19191d;
 }
 .kinetic-hero :is(a, button):focus-visible {
-  outline-color: #214c33;
+  outline-color: #a3442e;
 }
 .field-shell,
 .field-renderer,
@@ -289,7 +290,7 @@ button {
   animation: identity-second 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .name-period {
-  color: #4c6b27;
+  color: #a3442e;
 }
 .name-period::before {
   content: ".";
@@ -342,7 +343,7 @@ button {
   font-size: 0.8125rem;
   line-height: 1.7;
   max-width: 250px;
-  color: #46534a;
+  color: #54545d;
 }
 .next-action,
 .studio-button {
@@ -353,8 +354,8 @@ button {
   min-height: 48px;
   padding: 13px 18px;
   border-radius: 4px;
-  background: #193c2a;
-  color: #f1f3ed;
+  background: #242429;
+  color: #f4f4f5;
   font-size: 0.8125rem;
   font-weight: 500;
   transition:
@@ -362,7 +363,7 @@ button {
     transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .next-action:hover {
-  background: #2d5735;
+  background: #414149;
   transform: translateY(-2px);
 }
 .hero-aside {
@@ -381,10 +382,10 @@ button {
   font-size: 0.75rem;
 }
 .hero-motion-toggle {
-  border-color: #7d8e77;
+  border-color: #92929d;
 }
 .hero-motion-toggle:hover {
-  background: #dfff52;
+  background: #ffb09a;
 }
 .work-introduction {
   display: grid;
@@ -413,12 +414,12 @@ button {
   overflow: clip;
 }
 .showcase-sideout {
-  --stage-background: #215640;
-  --stage-ink: #d7e8d2;
-  --project-ink: #f2f5e7;
-  --project-soft: #c4d5b7;
-  --showcase-accent: #dfff52;
-  background: #153f32;
+  --stage-background: #e5e5e8;
+  --stage-ink: #43434c;
+  --project-ink: #f4f4f5;
+  --project-soft: #c4c4cd;
+  --showcase-accent: #a4e1bc;
+  background: #1b1b1f;
   color: var(--project-ink);
 }
 .showcase-draftlens {
@@ -671,8 +672,8 @@ button {
 }
 .next-proof {
   padding-block: 88px;
-  background: #dfff52;
-  color: #17211c;
+  background: #171719;
+  color: #f4f4f5;
 }
 .proof-composition {
   display: grid;
@@ -691,7 +692,7 @@ button {
   grid-template-columns: 1fr auto;
   gap: 9px 20px;
   padding-block: 22px;
-  border-top: 1px solid #17211c70;
+  border-top: 1px solid #55555f;
   font-size: 0.8125rem;
 }
 .proof-composition a > span {
@@ -1316,9 +1317,9 @@ button {
 }
 @media (prefers-contrast: more) {
   :root {
-    --border: #6d7c6c;
+    --border: #74747d;
   }
   .dark {
-    --border: #b0c2aa;
+    --border: #bcbcc6;
   }
 }

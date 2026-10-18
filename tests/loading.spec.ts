@@ -32,7 +32,7 @@ for (const theme of ["light", "dark"]) {
       expect(response?.status()).toBe(404);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        theme === "dark" ? "rgb(24, 34, 28)" : "rgb(245, 246, 248)",
+        theme === "dark" ? "rgb(20, 20, 22)" : "rgb(245, 245, 246)",
       );
       const toggle = page.getByRole("button", { name: "Toggle color theme" });
       await expect(
@@ -61,7 +61,7 @@ for (const theme of ["light", "dark"]) {
     await page.goto("/blog/draftlens-product-not-demo");
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      theme === "dark" ? "rgb(24, 34, 28)" : "rgb(245, 246, 248)",
+      theme === "dark" ? "rgb(20, 20, 22)" : "rgb(245, 245, 246)",
     );
     await expect(page.locator(".article-prose")).toHaveCSS("max-width", "none");
     await expect(page.locator(".article-prose h2").first()).toHaveCSS(
@@ -125,12 +125,12 @@ test("theme controls still work when preference storage is unavailable", async (
   await page.goto("/blog/missing");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(24, 34, 28)",
+    "rgb(20, 20, 22)",
   );
   await page.getByRole("button", { name: "Toggle color theme" }).click();
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(245, 246, 248)",
+    "rgb(245, 245, 246)",
   );
   await expect(page.locator(".lucide-moon")).toBeVisible();
   expect(errors).toEqual([]);
