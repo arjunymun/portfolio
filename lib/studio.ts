@@ -74,7 +74,7 @@ export const studioViews: Record<string, ShowcaseView[]> = {
         889,
       ),
       detail:
-        "A document upload workflow with saved analysis history and a seeded demo.",
+        "Document ingestion pipeline with structured run history and a seeded demo workspace.",
       detailImage: "/studio/draftlens-upload.webp",
       detailLabel: "Document intake",
     },
@@ -87,7 +87,7 @@ export const studioViews: Record<string, ShowcaseView[]> = {
         889,
       ),
       detail:
-        "Structured feedback and citation confidence, not a wall of generated text.",
+        "Schema-validated analysis and Crossref/OpenAlex citation confidence signals, not unverified prose.",
       detailImage: "/studio/draftlens-confidence.webp",
       detailLabel: "Citation confidence",
     },

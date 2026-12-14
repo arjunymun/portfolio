@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Github,
+  Linkedin,
   MoveUpRight,
   Plus,
 } from "lucide-react";
@@ -31,19 +32,19 @@ export function PortfolioHome() {
             </span>
           </h1>
           <p className="hero-availability">
-            <span /> Available for engineering roles
+            <span aria-hidden="true" /> Available for engineering roles
           </p>
         </div>
         <div className="hero-introduction next-container">
           <div className="hero-copy">
             <p className="hero-role">
-              Full-stack developer.
+              Software development.
               <br />
-              Design to database.
+              AI automation &amp; analytics.
             </p>
             <p>
-              I turn complex ideas into useful software. From the first
-              interaction to the system behind it.
+              Full-stack web apps, verified LLM pipelines, and data-driven
+              operator systems built from architecture to UI.
             </p>
             <a className="next-action" href="#work">
               Explore my work <ArrowDown size={18} />
@@ -69,9 +70,9 @@ export function PortfolioHome() {
             More product.
           </h2>
           <p>
-            Two different problems.
+            Sideout leads the studio.
             <br />
-            The same care for what comes next.
+            DraftLens follows as an AI verification pipeline.
           </p>
           <ArrowDown size={28} aria-hidden="true" />
         </div>
@@ -94,17 +95,23 @@ export function PortfolioHome() {
           <div>
             <p>
               I&apos;m a computer science graduate from Memorial University of
-              Newfoundland, building products from St. John&apos;s.
+              Newfoundland, building across software development, AI automation,
+              and data analytics from St. John&apos;s.
             </p>
             <p>
-              I care about the experience you see and the decisions you
-              don&apos;t: the data model, the edge cases, and the people on the
-              other side of the screen.
+              I care about both the interface you see and the engineering
+              underneath: relational schemas, structured LLM verification,
+              retention analytics, and the people on the other side of the
+              screen.
             </p>
             <a
               className="next-text-link"
               href={site.resume.href}
-              download={site.resume.downloadName}
+              target={site.resume.external ? "_blank" : undefined}
+              rel={site.resume.external ? "noreferrer" : undefined}
+              download={
+                site.resume.external ? undefined : site.resume.downloadName
+              }
             >
               Get my resume <ArrowUpRight size={18} />
             </a>
@@ -149,8 +156,8 @@ export function PortfolioHome() {
               <ArrowUpRight size={22} />
             </Link>
             <Link prefetch={false} href="/projects/draftlens">
-              <span>DraftLens</span> Structured feedback & confidence boundaries{" "}
-              <ArrowUpRight size={22} />
+              <span>DraftLens</span> AI document analysis, citation verification
+              &amp; 20-case evals <ArrowUpRight size={22} />
             </Link>
           </div>
         </div>
@@ -208,14 +215,24 @@ export function PortfolioHome() {
           <div className="contact-bottom">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <p>{site.availability}</p>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noreferrer"
-              className="next-text-link"
-            >
-              <Github size={18} /> GitHub <ArrowUpRight size={16} />
-            </a>
+            <div className="contact-social-links flex flex-wrap items-center gap-6">
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noreferrer"
+                className="next-text-link"
+              >
+                <Github size={18} /> GitHub <ArrowUpRight size={16} />
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="next-text-link"
+              >
+                <Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>

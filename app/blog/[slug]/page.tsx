@@ -11,10 +11,12 @@ interface PageProps {
 }
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date;
+  return new Date(iso).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -35,6 +37,9 @@ export async function generateMetadata({
 
   return {
     title: post.meta.title,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     description: post.meta.excerpt ?? site.seo.description,
     openGraph: {
       title: `${post.meta.title} | ${site.name}`,
@@ -56,9 +61,26 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const html = await markdownToHtml(post.content);
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.meta.title,
+    description: post.meta.excerpt ?? site.seo.description,
+    ...(post.meta.date ? { datePublished: post.meta.date } : {}),
+    author: {
+      "@type": "Person",
+      name: site.name,
+      url: site.url,
+    },
+    url: `${site.url}/blog/${slug}`,
+  };
 
   return (
     <main className="studio-editorial">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
       <article className="studio-container editorial-article">
         <Link href="/blog" className="studio-text-link">
           <ArrowLeft size={16} />

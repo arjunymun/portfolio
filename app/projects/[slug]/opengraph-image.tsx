@@ -25,8 +25,8 @@ export default async function Image({
           height: "100%",
           width: "100%",
           background:
-            "linear-gradient(135deg, #111317 0%, #171a1f 45%, #173934 100%)",
-          color: "#f8f3eb",
+            "linear-gradient(135deg, #0e1115 0%, #14161a 52%, #171719 100%)",
+          color: "#f4f4f5",
           padding: "54px",
           fontFamily: "sans-serif",
         }}
@@ -35,11 +35,11 @@ export default async function Image({
           style={{
             display: "flex",
             width: "100%",
-            borderRadius: "34px",
-            border: "1px solid rgba(255,255,255,0.08)",
-            padding: "42px",
+            borderRadius: "32px",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            padding: "46px",
             background:
-              "linear-gradient(180deg, rgba(255,255,255,0.05), transparent 18%), rgba(11, 13, 16, 0.88)",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 24%), rgba(17, 19, 23, 0.88)",
           }}
         >
           <div
@@ -52,25 +52,36 @@ export default async function Image({
           >
             <div
               style={{
+                display: "flex",
                 fontSize: 22,
                 textTransform: "uppercase",
-                letterSpacing: "0.22em",
-                color: "#e8a55e",
+                letterSpacing: "0.2em",
+                color: "#ff7859",
+                fontWeight: 600,
               }}
             >
-              Project case study
+              {project?.kicker ?? "Case study"}
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <div style={{ fontSize: 68, lineHeight: 1.02, fontWeight: 700 }}>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 70,
+                  lineHeight: 1.02,
+                  fontWeight: 700,
+                  color: "#f4f4f5",
+                }}
+              >
                 {project?.title ?? "Project"}
               </div>
               <div
                 style={{
-                  fontSize: 34,
-                  lineHeight: 1.24,
-                  maxWidth: "900px",
-                  color: "rgba(248, 243, 235, 0.8)",
+                  display: "flex",
+                  fontSize: 30,
+                  lineHeight: 1.28,
+                  maxWidth: "940px",
+                  color: "#c5ced7",
                 }}
               >
                 {project?.summary ??
@@ -82,12 +93,19 @@ export default async function Image({
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                fontSize: 24,
-                color: "rgba(248, 243, 235, 0.72)",
+                alignItems: "center",
+                paddingTop: "24px",
+                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                fontSize: 23,
+                color: "#c5ced7",
               }}
             >
-              <div>{project?.status ?? "Case study"}</div>
-              <div style={{ color: "#83ddd4", fontWeight: 700 }}>arjunymun</div>
+              <div style={{ display: "flex" }}>
+                {project?.status ?? "Case study"}
+              </div>
+              <div style={{ display: "flex", color: "#ff7859", fontWeight: 700 }}>
+                arjunyadav-dev
+              </div>
             </div>
           </div>
         </div>

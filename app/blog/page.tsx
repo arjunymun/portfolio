@@ -8,6 +8,9 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Writing",
+  alternates: {
+    canonical: "/blog",
+  },
   description:
     "Notes on Sideout, DraftLens, portfolio design, product thinking, and frontend craft.",
   openGraph: {

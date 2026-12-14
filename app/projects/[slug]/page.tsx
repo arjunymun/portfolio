@@ -31,6 +31,9 @@ export async function generateMetadata({
 
   return {
     title: `${project.title} Case Study`,
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
     description: project.summary,
     openGraph: {
       title: `${project.title} Case Study`,
@@ -64,9 +67,28 @@ export default async function ProjectPage({
   const liveLink = project.links.find(
     (link) => link.external && !/repo/i.test(link.label),
   );
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.summary,
+    url: `${site.url}/projects/${project.slug}`,
+    applicationCategory: project.kicker,
+    operatingSystem: "Web",
+    author: {
+      "@type": "Person",
+      name: site.name,
+      url: site.url,
+      sameAs: [site.linkedin, site.github],
+    },
+  };
 
   return (
     <main className={`studio-editorial studio-case-study case-${project.slug}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <div className="studio-container case-content">
         <Link href="/#work" className="studio-text-link">
           <ArrowLeft className="h-4 w-4" />
@@ -163,7 +185,7 @@ export default async function ProjectPage({
           </div>
 
           <div className="case-workflow-steps">
-            {project.workflow.slice(0, 4).map((step, index) => (
+            {project.workflow.map((step, index) => (
               <article key={step} className="case-workflow-step">
                 <p className="studio-eyebrow">
                   {String(index + 1).padStart(2, "0")}
@@ -186,10 +208,32 @@ export default async function ProjectPage({
             </p>
           </div>
           <div className="case-architecture-grid">
-            {project.architecture.slice(0, 4).map((item) => (
+            {project.architecture.map((item) => (
               <article key={item.title} className="case-architecture-item">
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="case-outcomes">
+          <div className="case-section-heading">
+            <div>
+              <p className="studio-eyebrow">Outcomes &amp; boundaries</p>
+              <h2>What the system establishes.</h2>
+            </div>
+            <p className="case-copy">
+              Concrete capabilities and operational boundaries verified in the
+              build.
+            </p>
+          </div>
+          <div className="case-outcomes-grid">
+            {project.outcomes.map((outcome) => (
+              <article key={outcome.label} className="case-outcome-item">
+                <p className="studio-eyebrow">{outcome.label}</p>
+                <h3>{outcome.value}</h3>
+                <p>{outcome.detail}</p>
               </article>
             ))}
           </div>
@@ -214,6 +258,27 @@ export default async function ProjectPage({
           </div>
         </section>
 
+        <section className="case-notes">
+          <div className="case-notes-group">
+            <p className="studio-eyebrow">Scope &amp; honesty notes</p>
+            <h2>What is live, scaffolded, or demo-backed.</h2>
+            {project.availabilityNote ? (
+              <p className="case-availability-note">
+                {project.availabilityNote}
+              </p>
+            ) : null}
+          </div>
+          <div className="case-notes-group">
+            <p className="studio-eyebrow">Implementation notes</p>
+            <h2>Verified boundaries</h2>
+            <ul className="case-notes-list">
+              {project.buildNotes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="case-closing">
           <div className="case-section-heading">
             <div>
@@ -225,6 +290,15 @@ export default async function ProjectPage({
               <a href={`mailto:${site.email}`} className="studio-button">
                 <Mail className="h-4 w-4" />
                 Contact
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="studio-text-link"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link href="/#work" className="studio-text-link">
                 More work

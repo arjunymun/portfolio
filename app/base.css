@@ -10,11 +10,6 @@
 @source "../components/layout/Nav.tsx";
 @source "../components/layout/Footer.tsx";
 @source "../components/layout/ThemeToggle.tsx";
-@source "../components/sections/v3/HeroChapter.tsx";
-@source "../components/sections/v3/CaseStudyChapters.tsx";
-@source "../components/sections/v3/ProductUniverseV3.tsx";
-@source "../components/sections/v3/ProofGrid.tsx";
-@source "../components/sections/v3/ContactHorizon.tsx";
 
 @theme inline {
   --color-background: var(--background);

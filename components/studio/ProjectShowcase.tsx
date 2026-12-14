@@ -182,7 +182,7 @@ export function ProjectShowcase({
           <p>
             {sideout
               ? "The business behind\nthe next great game."
-              : "A clearer way to\nmake your next draft better."}
+              : "Verified AI pipelines,\nnot black-box wrappers."}
           </p>
         </div>
         <SpatialChapter kind={sideout ? "sideout" : "draftlens"} />
@@ -213,7 +213,9 @@ export function ProjectShowcase({
           </div>
           <span className="showcase-runtime">
             <span />
-            {sideout ? "Customer + operator surfaces" : "Seeded demo available"}
+            {sideout
+              ? "Primary centerpiece · Customer + operator OS"
+              : "AI pipeline · FastAPI, pgvector & 20-case evals"}
           </span>
         </div>
         <div
@@ -310,7 +312,7 @@ export function ProjectShowcase({
         <p className="project-honesty-note">
           {sideout
             ? "Demo and live runtime paths. Payment and messaging integrations include scaffolding; production usage is not implied."
-            : "Screens show the seeded demo. AI-assisted analysis has a fallback; citation matches are confidence signals, not guarantees."}
+            : "Hosted link runs the seeded demo workspace; pipeline architecture reflects the upgraded FastAPI, OpenAI Responses API, pgvector, and 20-case eval stack. Citation checks report confidence signals, not guarantees."}
         </p>
         <dialog
           ref={lightbox}

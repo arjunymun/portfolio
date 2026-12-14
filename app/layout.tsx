@@ -43,6 +43,9 @@ const themeScript = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: site.seo.title,
     template: `%s | ${site.name}`,
@@ -63,6 +66,26 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: "Software Developer · AI Automation · Data Analytics",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Memorial University of Newfoundland",
+  },
+  sameAs: [site.linkedin, site.github],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "St. John's",
+    addressRegion: "NL",
+    addressCountry: "CA",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,6 +99,10 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"

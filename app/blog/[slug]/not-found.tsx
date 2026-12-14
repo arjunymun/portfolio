@@ -9,8 +9,8 @@ export default function BlogPostNotFound() {
           That article is not available.
         </h1>
         <p className="section-copy text-base leading-8">
-          The writing section is still small, but the DraftLens note is live and more posts
-          will follow as the portfolio grows.
+          That note could not be found. Browse the writing index for build notes
+          on Sideout, DraftLens, and portfolio engineering.
         </p>
         <Link
           href="/blog"

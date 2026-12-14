@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="studio-footer">
       <div className="studio-container studio-footer-inner">
         <p>
-          (c) {new Date().getFullYear()} {site.name}
+          © {new Date().getFullYear()} {site.name}
         </p>
         <div className="studio-footer-links">
           {site.socialLinks.map((link) => (
