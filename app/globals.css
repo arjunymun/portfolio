@@ -5,21 +5,35 @@
 @source "../components";
 
 /* ---------------------------------------------------------------------------
-   Tokens
-   Paper, ink, and hairlines. The product screens carry the colour; the frame
-   stays quiet so they can.
+   Tokens — Obsidian Luminous Craft (default dark + refined cool porcelain)
 --------------------------------------------------------------------------- */
 :root {
-  --paper: #f2f3ef;
-  --surface: #fbfbf9;
-  --sunken: #e8e9e4;
-  --ink: #17191b;
-  --ink-soft: #565b61;
-  --ink-faint: #7d8187;
-  --rule: #dcded8;
-  --rule-strong: #c3c6bf;
-  --live: #2f8a55;
-  --screen-shadow: 0 1px 0 rgb(23 25 27 / 4%), 0 18px 40px -18px rgb(23 25 27 / 28%);
+  --paper: #f4f6fa;
+  --surface: #ffffff;
+  --sunken: #e9eef5;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #64748b;
+  --rule: rgb(15 23 42 / 11%);
+  --rule-strong: rgb(15 23 42 / 22%);
+
+  --accent-cyan: #0284c7;
+  --accent-teal: #0d9488;
+  --accent-indigo: #4f46e5;
+  --live: #15803d;
+
+  --glow-cyan: rgb(2 132 199 / 12%);
+  --glow-teal: rgb(13 148 136 / 10%);
+  --glow-indigo: rgb(79 70 229 / 10%);
+  --card-top-sheen: linear-gradient(
+    90deg,
+    transparent 10%,
+    rgb(15 23 42 / 14%) 50%,
+    transparent 90%
+  );
+  --screen-shadow:
+    0 1px 0 rgb(15 23 42 / 4%),
+    0 22px 48px -20px rgb(15 23 42 / 22%);
 
   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
@@ -29,7 +43,7 @@
   --step-1: 1.125rem;
   --step-2: 1.375rem;
   --step-3: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  --step-4: clamp(2.375rem, 1.4rem + 3.4vw, 4.5rem);
+  --step-4: clamp(2.5rem, 1.5rem + 3.4vw, 4.35rem);
 
   --gutter: clamp(20px, 4vw, 48px);
   --measure: 62ch;
@@ -39,16 +53,33 @@
 }
 
 :root.dark {
-  --paper: #141517;
-  --surface: #1b1d1f;
-  --sunken: #101113;
-  --ink: #ecede9;
-  --ink-soft: #a6aaaf;
-  --ink-faint: #7c8086;
-  --rule: #2a2c30;
-  --rule-strong: #3b3e43;
-  --live: #6fd39a;
-  --screen-shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 22px 44px -20px rgb(0 0 0 / 70%);
+  --paper: #070a12;
+  --surface: #0d1322;
+  --sunken: #05080f;
+  --ink: #f1f5f9;
+  --ink-soft: #94a3b8;
+  --ink-faint: #64748b;
+  --rule: rgb(148 163 184 / 16%);
+  --rule-strong: rgb(148 163 184 / 30%);
+
+  --accent-cyan: #38bdf8;
+  --accent-teal: #2dd4bf;
+  --accent-indigo: #818cf8;
+  --live: #34d399;
+
+  --glow-cyan: rgb(56 189 248 / 18%);
+  --glow-teal: rgb(45 212 191 / 14%);
+  --glow-indigo: rgb(129 140 248 / 16%);
+  --card-top-sheen: linear-gradient(
+    90deg,
+    transparent 8%,
+    rgb(56 189 248 / 38%) 36%,
+    rgb(45 212 191 / 40%) 64%,
+    transparent 92%
+  );
+  --screen-shadow:
+    0 1px 0 rgb(255 255 255 / 4%) inset,
+    0 28px 64px -22px rgb(0 0 0 / 78%);
   color-scheme: dark;
 }
 
@@ -83,8 +114,8 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -117,18 +148,18 @@ summary {
 }
 
 :is(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent-cyan);
+  color: #070a12;
 }
 
 .container {
-  width: min(100% - (var(--gutter) * 2), 1200px);
+  width: min(100% - (var(--gutter) * 2), 1220px);
   margin-inline: auto;
 }
 
@@ -183,12 +214,14 @@ summary {
   white-space: nowrap;
   transition:
     transform 160ms var(--ease-out),
-    background-color 160ms,
-    color 160ms;
+    background-color 180ms,
+    border-color 180ms,
+    box-shadow 220ms var(--ease-out);
 }
 
 .button:hover {
-  background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  background: color-mix(in srgb, var(--ink) 88%, var(--accent-cyan));
+  box-shadow: 0 8px 26px -10px var(--glow-cyan);
 }
 
 .button:active {
@@ -196,14 +229,16 @@ summary {
 }
 
 .button-quiet {
-  background: transparent;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
   color: var(--ink);
   border-color: var(--rule-strong);
+  backdrop-filter: blur(8px);
 }
 
 .button-quiet:hover {
   background: var(--surface);
-  border-color: var(--ink-faint);
+  border-color: color-mix(in srgb, var(--accent-cyan) 45%, var(--rule-strong));
+  box-shadow: 0 8px 24px -12px var(--glow-cyan);
 }
 
 .text-link {
@@ -217,11 +252,12 @@ summary {
   text-decoration-color: var(--rule-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
-  transition: text-decoration-color 160ms;
+  transition: text-decoration-color 160ms, color 160ms;
 }
 
 .text-link:hover {
-  text-decoration-color: var(--ink);
+  color: var(--accent-cyan);
+  text-decoration-color: var(--accent-cyan);
 }
 
 .text-link svg {
@@ -245,7 +281,7 @@ summary {
   height: 40px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  background: transparent;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
   color: var(--ink);
   transition:
     background-color 160ms,
@@ -255,7 +291,7 @@ summary {
 
 .icon-button:hover {
   background: var(--surface);
-  border-color: var(--rule-strong);
+  border-color: color-mix(in srgb, var(--accent-cyan) 40%, var(--rule-strong));
 }
 
 .icon-button:active {
@@ -280,16 +316,33 @@ summary {
 }
 
 /* ---------------------------------------------------------------------------
-   Header
+   Header — Luminous Top Hairline + Frosted Obsidian Bar
 --------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
   border-bottom: 1px solid var(--rule);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.5) blur(16px);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-cyan) 36%,
+    var(--accent-teal) 64%,
+    var(--accent-indigo) 90%,
+    transparent 100%
+  );
+  opacity: 0.85;
 }
 
 .site-nav {
@@ -303,11 +356,12 @@ summary {
 .site-brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
@@ -324,7 +378,7 @@ summary {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 13px;
   border-radius: 999px;
   color: var(--ink-soft);
   font-size: 0.9375rem;
@@ -335,7 +389,7 @@ summary {
 
 .site-links a:hover {
   color: var(--ink);
-  background: var(--sunken);
+  background: color-mix(in srgb, var(--surface) 90%, var(--accent-cyan) 10%);
 }
 
 .site-tools {
@@ -379,9 +433,10 @@ summary {
   display: grid;
   gap: 2px;
   padding: 12px var(--gutter) 24px;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom: 1px solid var(--rule);
-  box-shadow: 0 24px 40px -24px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 40px -24px rgb(0 0 0 / 50%);
 }
 
 .mobile-panel a {
@@ -444,7 +499,7 @@ summary {
 }
 
 .site-footer a:hover {
-  color: var(--ink);
+  color: var(--accent-cyan);
 }
 
 /* ---------------------------------------------------------------------------

@@ -117,10 +117,21 @@ export function ProductDeck({ screens }: { screens: ProductScreen[] }) {
     const node = stageRef.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    node.style.setProperty("--mx", `${x.toFixed(1)}%`);
-    node.style.setProperty("--my", `${y.toFixed(1)}%`);
+    const nx = (event.clientX - rect.left) / rect.width;
+    const ny = (event.clientY - rect.top) / rect.height;
+    const rx = ((0.5 - ny) * 3.6).toFixed(2);
+    const ry = ((nx - 0.5) * 3.6).toFixed(2);
+    node.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
+    node.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+    node.style.setProperty("--rx", `${rx}deg`);
+    node.style.setProperty("--ry", `${ry}deg`);
+  };
+
+  const handlePointerLeave = () => {
+    const node = stageRef.current;
+    if (!node) return;
+    node.style.setProperty("--rx", "0deg");
+    node.style.setProperty("--ry", "0deg");
   };
 
   const openLightbox = () => {
@@ -160,6 +171,7 @@ export function ProductDeck({ screens }: { screens: ProductScreen[] }) {
           ref={stageRef}
           className="deck-stage"
           onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
         >
           <div className="deck-chrome">
             <div className="deck-identity">

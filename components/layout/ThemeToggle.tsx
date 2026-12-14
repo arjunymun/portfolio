@@ -5,17 +5,14 @@ import { useEffect } from "react";
 
 export function ThemeToggle() {
   useEffect(() => {
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
     try {
       const stored = window.localStorage.getItem("theme");
       document.documentElement.classList.toggle(
         "dark",
-        stored ? stored === "dark" : prefersDark,
+        stored ? stored === "dark" : true,
       );
     } catch {
-      document.documentElement.classList.toggle("dark", prefersDark);
+      document.documentElement.classList.add("dark");
     }
   }, []);
 

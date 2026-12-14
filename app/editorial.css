@@ -2,7 +2,25 @@
    Editorial Routes: Case Studies, Writing Index, Blog Articles, 404
 --------------------------------------------------------------------------- */
 .editorial-page {
+  position: relative;
   padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+}
+
+.editorial-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 460px;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 260px at 82% 8%, var(--glow-cyan), transparent 72%),
+    radial-gradient(480px 240px at 18% 12%, var(--glow-indigo), transparent 72%);
+}
+
+.editorial-page > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .editorial-container {
@@ -17,8 +35,9 @@
 }
 
 .editorial-kicker {
-  color: var(--ink-soft);
+  color: var(--accent-cyan);
   font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .editorial-header h1 {
@@ -73,10 +92,25 @@
 }
 
 .case-brief-item {
+  position: relative;
+  overflow: hidden;
   padding: 18px 20px;
   border: 1px solid var(--rule);
   border-radius: 16px;
   background: var(--surface);
+}
+
+.case-brief-item::before,
+.case-step-card::before,
+.case-grid-card::before,
+.case-closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--card-top-sheen);
+  pointer-events: none;
 }
 
 .case-brief-label {
@@ -101,6 +135,7 @@
   border-radius: 20px;
   background: var(--sunken);
   padding: clamp(12px, 2vw, 24px);
+  box-shadow: var(--screen-shadow);
 }
 
 .case-primary-image {
@@ -164,6 +199,8 @@
 
 .case-step-card,
 .case-grid-card {
+  position: relative;
+  overflow: hidden;
   padding: 20px;
   border: 1px solid var(--rule);
   border-radius: 16px;
@@ -171,7 +208,7 @@
 }
 
 .case-step-num {
-  color: var(--ink-soft);
+  color: var(--accent-cyan);
   font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
   margin-bottom: 8px;
@@ -250,7 +287,7 @@
 
 .case-availability-note {
   padding-left: 16px;
-  border-left: 2px solid var(--rule-strong);
+  border-left: 2px solid var(--accent-teal);
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
@@ -265,6 +302,8 @@
 }
 
 .case-closing {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -274,6 +313,7 @@
   border: 1px solid var(--rule);
   border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--screen-shadow);
 }
 
 .case-closing h2 {
@@ -318,11 +358,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  transition: color 160ms;
 }
 
 .blog-card h2 a:hover {
+  color: var(--accent-cyan);
   text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
+  text-decoration-color: var(--accent-cyan);
   text-underline-offset: 5px;
 }
 
@@ -390,7 +432,7 @@
 .editorial-prose a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
+  text-decoration-color: var(--accent-cyan);
   text-underline-offset: 4px;
 }
 
@@ -414,7 +456,7 @@
 .editorial-prose blockquote {
   margin: 0;
   padding-left: 18px;
-  border-left: 2px solid var(--rule-strong);
+  border-left: 2px solid var(--accent-cyan);
   color: var(--ink);
 }
 

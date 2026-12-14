@@ -24,8 +24,9 @@ export default async function Image({
           display: "flex",
           height: "100%",
           width: "100%",
-          background: "#141517",
-          color: "#ecede9",
+          background:
+            "linear-gradient(135deg, #070a12 0%, #0b1324 58%, #0e1a30 100%)",
+          color: "#f1f5f9",
           padding: "48px",
           fontFamily: "sans-serif",
         }}
@@ -37,15 +38,15 @@ export default async function Image({
             justifyContent: "space-between",
             width: "100%",
             borderRadius: "24px",
-            border: "1px solid #2a2c30",
+            border: "1px solid rgba(148, 163, 184, 0.22)",
             padding: "48px",
-            background: "#1b1d1f",
+            background: "rgba(13, 19, 34, 0.88)",
           }}
         >
           <div
             style={{
               fontSize: 22,
-              color: "#a6aaaf",
+              color: "#38bdf8",
             }}
           >
             {project?.kicker ?? "Case study"}
@@ -58,7 +59,7 @@ export default async function Image({
                 lineHeight: 1.02,
                 fontWeight: 600,
                 letterSpacing: "-0.025em",
-                color: "#ecede9",
+                color: "#f1f5f9",
               }}
             >
               {project?.title ?? "Project"}
@@ -68,7 +69,7 @@ export default async function Image({
                 fontSize: 29,
                 lineHeight: 1.32,
                 maxWidth: "940px",
-                color: "#a6aaaf",
+                color: "#94a3b8",
               }}
             >
               {project?.summary ??
@@ -82,13 +83,13 @@ export default async function Image({
               justifyContent: "space-between",
               alignItems: "center",
               paddingTop: "24px",
-              borderTop: "1px solid #2a2c30",
+              borderTop: "1px solid rgba(148, 163, 184, 0.18)",
               fontSize: 22,
-              color: "#a6aaaf",
+              color: "#94a3b8",
             }}
           >
             <div>{project?.status ?? "Case study"}</div>
-            <div style={{ color: "#ecede9", fontWeight: 500 }}>
+            <div style={{ color: "#2dd4bf", fontWeight: 500 }}>
               Arjun Yadav · arjuny@mun.ca
             </div>
           </div>

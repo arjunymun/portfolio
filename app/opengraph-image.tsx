@@ -17,8 +17,9 @@ export default function Image() {
           display: "flex",
           height: "100%",
           width: "100%",
-          background: "#141517",
-          color: "#ecede9",
+          background:
+            "linear-gradient(135deg, #070a12 0%, #0b1324 58%, #0e1a30 100%)",
+          color: "#f1f5f9",
           padding: "48px",
           fontFamily: "sans-serif",
         }}
@@ -30,9 +31,10 @@ export default function Image() {
             justifyContent: "space-between",
             width: "100%",
             borderRadius: "24px",
-            border: "1px solid #2a2c30",
-            background: "#1b1d1f",
+            border: "1px solid rgba(148, 163, 184, 0.22)",
+            background: "rgba(13, 19, 34, 0.88)",
             padding: "48px",
+            position: "relative",
           }}
         >
           <div
@@ -41,7 +43,7 @@ export default function Image() {
               alignItems: "center",
               gap: "12px",
               fontSize: 22,
-              color: "#a6aaaf",
+              color: "#38bdf8",
             }}
           >
             <div
@@ -49,7 +51,7 @@ export default function Image() {
                 width: 10,
                 height: 10,
                 borderRadius: 999,
-                background: "#6fd39a",
+                background: "#2dd4bf",
               }}
             />
             <div>Software Development · AI Automation · Data Analytics</div>
@@ -62,7 +64,7 @@ export default function Image() {
                 lineHeight: 1.02,
                 fontWeight: 600,
                 letterSpacing: "-0.025em",
-                color: "#ecede9",
+                color: "#f1f5f9",
               }}
             >
               Arjun Yadav
@@ -72,7 +74,7 @@ export default function Image() {
                 fontSize: 30,
                 lineHeight: 1.32,
                 maxWidth: "920px",
-                color: "#a6aaaf",
+                color: "#94a3b8",
               }}
             >
               Full-stack web products, verified AI pipelines, and data-driven
@@ -86,13 +88,13 @@ export default function Image() {
               justifyContent: "space-between",
               alignItems: "center",
               paddingTop: "24px",
-              borderTop: "1px solid #2a2c30",
+              borderTop: "1px solid rgba(148, 163, 184, 0.18)",
               fontSize: 22,
-              color: "#a6aaaf",
+              color: "#94a3b8",
             }}
           >
             <div>Featuring Sideout &amp; DraftLens</div>
-            <div style={{ color: "#ecede9", fontWeight: 500 }}>
+            <div style={{ color: "#2dd4bf", fontWeight: 500 }}>
               linkedin.com/in/arjunyadav-dev · arjuny@mun.ca
             </div>
           </div>

@@ -46,11 +46,11 @@ test.describe("SEO, metadata, and positioning", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
 
-      const heroRole = page.locator("#hero .hero-role");
-      await expect(heroRole).toBeVisible();
-      await expect(heroRole).toContainText(/Software development/i);
-      await expect(heroRole).toContainText(/AI automation/i);
-      await expect(heroRole).toContainText(/data analytics/i);
+      const heroIntro = page.locator("#hero .hero-intro");
+      await expect(heroIntro).toBeVisible();
+      await expect(heroIntro).toContainText(/Software development/i);
+      await expect(heroIntro).toContainText(/AI automation/i);
+      await expect(heroIntro).toContainText(/data analytics/i);
     }
   });
 

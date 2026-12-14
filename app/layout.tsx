@@ -26,18 +26,18 @@ const themeScript = `
 (() => {
   try {
     const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.classList.toggle("dark", stored ? stored === "dark" : prefersDark);
+    const shouldUseDark = stored ? stored === "dark" : true;
+    document.documentElement.classList.toggle("dark", shouldUseDark);
   } catch (error) {
-    document.documentElement.classList.remove("dark");
+    document.documentElement.classList.add("dark");
   }
 })();
 `;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f3ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#141517" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#070a12" },
   ],
 };
 

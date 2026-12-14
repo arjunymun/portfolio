@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
 
 function contrastRatio(foreground: string, background: string) {
   const luminance = (color: string) => {
@@ -20,7 +21,7 @@ function contrastRatio(foreground: string, background: string) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
-test("hero product deck switches screens, supports keyboard and lightbox, and loads zero Three.js", async ({
+test("hero 3D sculpture renders on desktop, respects single-canvas restraint, and ProductDeck switches screens", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -32,6 +33,28 @@ test("hero product deck switches screens, supports keyboard and lightbox, and lo
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Arjun Yadav",
   );
+
+  const visualStage = page.locator(".hero-visual-stage");
+  await expect(visualStage).toHaveAttribute("data-3d-ready", "true", {
+    timeout: 15000,
+  });
+  const heroCanvas = page.getByTestId("hero-3d-canvas");
+  await expect(heroCanvas).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(1);
+
+  const canvasPng = await heroCanvas.screenshot();
+  const { data, info } = await sharp(canvasPng)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const colors = new Set<string>();
+  for (let i = 0; i < data.length; i += 64) {
+    if (data[i + 3] > 16) {
+      colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+    }
+  }
+  expect(info.width).toBeGreaterThan(200);
+  expect(colors.size).toBeGreaterThan(20);
 
   const deck = page.getByTestId("product-deck");
   await expect(deck).toBeVisible();
@@ -77,9 +100,24 @@ test("hero product deck switches screens, supports keyboard and lightbox, and lo
   );
 
   expect(
-    requestedUrls.some((url) => /three|exhibition|studio-environment/i.test(url)),
+    requestedUrls.some((url) => /studio-environment\.exr/i.test(url)),
   ).toBe(false);
   expect(errors).toEqual([]);
+});
+
+test("hero 3D falls back cleanly on mobile and reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByTestId("hero-3d-canvas")).toHaveCount(0);
+  await expect(page.getByTestId("hero-visual-fallback")).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.getByTestId("hero-3d-canvas")).toHaveCount(0);
+  await expect(page.getByTestId("hero-visual-fallback")).toBeVisible();
 });
 
 test("work showcases switch tabs, copy email works, and capability disclosures expand", async ({
@@ -132,6 +170,7 @@ test("theme toggle persists and handles blocked localStorage safely", async ({
   const initialDark = await page
     .locator("html")
     .evaluate((node) => node.classList.contains("dark"));
+  expect(initialDark).toBe(true);
 
   await page.getByRole("button", { name: "Toggle color theme" }).click();
   const toggledDark = await page
