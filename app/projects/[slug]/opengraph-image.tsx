@@ -24,88 +24,72 @@ export default async function Image({
           display: "flex",
           height: "100%",
           width: "100%",
-          background:
-            "linear-gradient(135deg, #0e1115 0%, #14161a 52%, #171719 100%)",
-          color: "#f4f4f5",
-          padding: "54px",
+          background: "#141517",
+          color: "#ecede9",
+          padding: "48px",
           fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
             width: "100%",
-            borderRadius: "32px",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            padding: "46px",
-            background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 24%), rgba(17, 19, 23, 0.88)",
+            borderRadius: "24px",
+            border: "1px solid #2a2c30",
+            padding: "48px",
+            background: "#1b1d1f",
           }}
         >
           <div
             style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              width: "100%",
+              fontSize: 22,
+              color: "#a6aaaf",
             }}
           >
+            {project?.kicker ?? "Case study"}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <div
               style={{
-                display: "flex",
-                fontSize: 22,
-                textTransform: "uppercase",
-                letterSpacing: "0.2em",
-                color: "#ff7859",
+                fontSize: 70,
+                lineHeight: 1.02,
                 fontWeight: 600,
+                letterSpacing: "-0.025em",
+                color: "#ecede9",
               }}
             >
-              {project?.kicker ?? "Case study"}
+              {project?.title ?? "Project"}
             </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: 70,
-                  lineHeight: 1.02,
-                  fontWeight: 700,
-                  color: "#f4f4f5",
-                }}
-              >
-                {project?.title ?? "Project"}
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: 30,
-                  lineHeight: 1.28,
-                  maxWidth: "940px",
-                  color: "#c5ced7",
-                }}
-              >
-                {project?.summary ??
-                  "A closer look at the product decisions, technical architecture, and interface work behind the build."}
-              </div>
-            </div>
-
             <div
               style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                paddingTop: "24px",
-                borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-                fontSize: 23,
-                color: "#c5ced7",
+                fontSize: 29,
+                lineHeight: 1.32,
+                maxWidth: "940px",
+                color: "#a6aaaf",
               }}
             >
-              <div style={{ display: "flex" }}>
-                {project?.status ?? "Case study"}
-              </div>
-              <div style={{ display: "flex", color: "#ff7859", fontWeight: 700 }}>
-                arjunyadav-dev
-              </div>
+              {project?.summary ??
+                "Product decisions, technical architecture, and interface craft."}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              paddingTop: "24px",
+              borderTop: "1px solid #2a2c30",
+              fontSize: 22,
+              color: "#a6aaaf",
+            }}
+          >
+            <div>{project?.status ?? "Case study"}</div>
+            <div style={{ color: "#ecede9", fontWeight: 500 }}>
+              Arjun Yadav · arjuny@mun.ca
             </div>
           </div>
         </div>

@@ -5,7 +5,6 @@ import { useEffect } from "react";
 
 export function ThemeToggle() {
   useEffect(() => {
-    // Client-rendered error pages do not execute the layout's prepaint script.
     const prefersDark = window.matchMedia(
       "(prefers-color-scheme: dark)",
     ).matches;
@@ -15,8 +14,7 @@ export function ThemeToggle() {
         "dark",
         stored ? stored === "dark" : prefersDark,
       );
-    } catch (error) {
-      console.warn("Theme preference could not be restored.", error);
+    } catch {
       document.documentElement.classList.toggle("dark", prefersDark);
     }
   }, []);
@@ -24,7 +22,7 @@ export function ThemeToggle() {
   return (
     <button
       aria-label="Toggle color theme"
-      className="studio-theme-toggle"
+      className="icon-button"
       title="Toggle color theme"
       onClick={() => {
         const root = document.documentElement;
@@ -33,17 +31,14 @@ export function ThemeToggle() {
 
         try {
           window.localStorage.setItem("theme", nextIsDark ? "dark" : "light");
-        } catch (error) {
-          console.warn(
-            "Theme preference could not be saved; the current selection is still applied.",
-            error,
-          );
+        } catch {
+          // Storage blocked; theme still applies for the current session.
         }
       }}
       type="button"
     >
-      <Moon className="h-4 w-4 dark:hidden" />
-      <Sun className="hidden h-4 w-4 dark:block" />
+      <Moon className="theme-icon-light" size={16} aria-hidden="true" />
+      <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
     </button>
   );
 }

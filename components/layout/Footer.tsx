@@ -1,40 +1,43 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="studio-footer">
-      <div className="studio-container studio-footer-inner">
+    <footer className="site-footer">
+      <div className="container site-footer-inner">
         <p>
-          © {new Date().getFullYear()} {site.name}
+          © {new Date().getFullYear()} {site.name} — St. John&apos;s, NL
         </p>
-        <div className="studio-footer-links">
+        <ul aria-label="Footer links">
           {site.socialLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noreferrer" : undefined}
-            >
-              {link.label}
-              <ArrowUpRight size={12} />
-            </a>
+            <li key={link.href}>
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
-          <Link href="/blog">
-            Writing <ArrowUpRight size={12} />
-          </Link>
-          <a
-            href={site.resume.href}
-            download={
-              site.resume.external ? undefined : site.resume.downloadName
-            }
-            target={site.resume.external ? "_blank" : undefined}
-            rel={site.resume.external ? "noreferrer" : undefined}
-          >
-            Resume <ArrowUpRight size={12} />
-          </a>
-        </div>
+          <li>
+            <Link href="/blog" prefetch={false}>
+              Writing
+            </Link>
+          </li>
+          <li>
+            <a
+              href={site.resume.href}
+              download={
+                site.resume.external ? undefined : site.resume.downloadName
+              }
+              target={site.resume.external ? "_blank" : undefined}
+              rel={site.resume.external ? "noreferrer" : undefined}
+            >
+              Resume
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   );

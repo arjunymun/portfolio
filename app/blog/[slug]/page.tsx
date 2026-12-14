@@ -11,14 +11,18 @@ interface PageProps {
 }
 
 function formatDate(date: string) {
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date;
-  return new Date(iso).toLocaleDateString("en-US", {
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? `${date}T12:00:00Z`
+    : date;
+  return new Date(normalized).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
     timeZone: "UTC",
   });
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   const posts = getAllPosts();
@@ -61,52 +65,54 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const html = await markdownToHtml(post.content);
-  const blogPostingJsonLd = {
+  const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.meta.title,
     description: post.meta.excerpt ?? site.seo.description,
-    ...(post.meta.date ? { datePublished: post.meta.date } : {}),
+    datePublished: post.meta.date || undefined,
+    url: `${site.url}/blog/${slug}`,
     author: {
       "@type": "Person",
       name: site.name,
       url: site.url,
     },
-    url: `${site.url}/blog/${slug}`,
   };
 
   return (
-    <main className="studio-editorial">
+    <main className="editorial-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <article className="studio-container editorial-article">
-        <Link href="/blog" className="studio-text-link">
-          <ArrowLeft size={16} />
-          Back to writing
-        </Link>
+      <div className="container">
+        <article className="editorial-article">
+          <div>
+            <Link href="/blog" className="text-link back-link">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to writing
+            </Link>
+          </div>
 
-        <header className="editorial-article-heading">
-          <p className="studio-eyebrow">Build notes</p>
-          <h1>{post.meta.title}</h1>
-          {post.meta.date ? (
-            <time dateTime={post.meta.date} className="writing-date">
-              {formatDate(post.meta.date)}
-            </time>
-          ) : null}
-          {post.meta.excerpt ? (
-            <p className="editorial-excerpt">{post.meta.excerpt}</p>
-          ) : null}
-        </header>
+          <header className="editorial-article-header">
+            <p className="editorial-kicker">Build notes</p>
+            <h1>{post.meta.title}</h1>
+            {post.meta.date ? (
+              <time dateTime={post.meta.date} className="blog-date">
+                {formatDate(post.meta.date)}
+              </time>
+            ) : null}
+            {post.meta.excerpt ? (
+              <p className="editorial-lead">{post.meta.excerpt}</p>
+            ) : null}
+          </header>
 
-        <div className="editorial-body">
           <div
-            className="article-prose prose prose-stone max-w-none dark:prose-invert"
+            className="editorial-prose"
             dangerouslySetInnerHTML={{ __html: html }}
           />
-        </div>
-      </article>
+        </article>
+      </div>
     </main>
   );
 }

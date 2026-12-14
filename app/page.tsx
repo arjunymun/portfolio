@@ -1,5 +1,5 @@
-import { PortfolioHome } from "@/components/next/PortfolioHome";
+import { PortfolioHome } from "@/components/home/PortfolioHome";
 
-export default function Home() {
+export default function HomePage() {
   return <PortfolioHome />;
 }

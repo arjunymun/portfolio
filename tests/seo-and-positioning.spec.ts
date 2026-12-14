@@ -21,25 +21,18 @@ test.describe("SEO, metadata, and positioning", () => {
     await page.goto("/");
 
     const contact = page.locator("#contact");
+    await expect(contact.locator(`a[href="${LINKEDIN_URL}"]`)).toBeVisible();
     await expect(
-      contact.locator(`a[href="${LINKEDIN_URL}"]`),
+      contact.locator(`a[href="${MAILTO}"]`, { hasText: EMAIL }),
     ).toBeVisible();
-    const contactMail = contact.locator(`a[href="${MAILTO}"]`, {
-      hasText: EMAIL,
-    });
-    await expect(contactMail).toBeVisible();
 
     const footer = page.locator("footer");
-    await expect(
-      footer.locator(`a[href="${LINKEDIN_URL}"]`),
-    ).toBeVisible();
+    await expect(footer.locator(`a[href="${LINKEDIN_URL}"]`)).toBeVisible();
     await expect(footer.locator(`a[href="${MAILTO}"]`)).toBeVisible();
 
     await page.goto("/projects/sideout");
     const closing = page.locator(".case-closing");
-    await expect(
-      closing.locator(`a[href="${LINKEDIN_URL}"]`),
-    ).toBeVisible();
+    await expect(closing.locator(`a[href="${LINKEDIN_URL}"]`)).toBeVisible();
     await expect(closing.locator(`a[href="${MAILTO}"]`)).toBeVisible();
   });
 
@@ -55,8 +48,9 @@ test.describe("SEO, metadata, and positioning", () => {
 
       const heroRole = page.locator("#hero .hero-role");
       await expect(heroRole).toBeVisible();
-      await expect(heroRole).toContainText("Software development");
-      await expect(heroRole).toContainText("AI automation");
+      await expect(heroRole).toContainText(/Software development/i);
+      await expect(heroRole).toContainText(/AI automation/i);
+      await expect(heroRole).toContainText(/data analytics/i);
     }
   });
 
@@ -71,10 +65,10 @@ test.describe("SEO, metadata, and positioning", () => {
       "FastAPI",
       "pgvector",
       "OpenAI Responses API",
-      "20-case evals",
     ]) {
       await expect(draftlensShowcase).toContainText(term);
     }
+    await expect(draftlensShowcase).toContainText(/20-case eval/i);
 
     await page.goto("/projects/draftlens");
     const main = page.locator("main");

@@ -13,6 +13,8 @@ import {
 import { caseStudies, getCaseStudyBySlug } from "@/lib/content";
 import { site } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies.map((project) => ({ slug: project.slug }));
 }
@@ -67,14 +69,16 @@ export default async function ProjectPage({
   const liveLink = project.links.find(
     (link) => link.external && !/repo/i.test(link.label),
   );
+
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: project.title,
     description: project.summary,
-    url: `${site.url}/projects/${project.slug}`,
-    applicationCategory: project.kicker,
+    applicationCategory:
+      slug === "sideout" ? "BusinessApplication" : "DeveloperApplication",
     operatingSystem: "Web",
+    url: liveLink?.href ?? `${site.url}/projects/${project.slug}`,
     author: {
       "@type": "Person",
       name: site.name,
@@ -84,71 +88,73 @@ export default async function ProjectPage({
   };
 
   return (
-    <main className={`studio-editorial studio-case-study case-${project.slug}`}>
+    <main className="editorial-page case-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
       />
-      <div className="studio-container case-content">
-        <Link href="/#work" className="studio-text-link">
-          <ArrowLeft className="h-4 w-4" />
-          Back to work
-        </Link>
+      <div className="container editorial-container">
+        <div>
+          <Link href="/#work" className="text-link back-link">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to work
+          </Link>
+        </div>
 
         <section className="case-hero">
-          <div className="case-introduction">
-            <div>
-              <p className="studio-eyebrow">{project.kicker}</p>
+          <div className="case-hero-main">
+            <p className="editorial-kicker">{project.kicker}</p>
+            <div className="editorial-header">
               <h1>{project.title}</h1>
-              <p className="case-role">{project.role}</p>
-              <p className="case-summary">{project.summary}</p>
-              <div className="case-links">
-                {liveLink ? (
-                  <a
-                    href={liveLink.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="studio-button"
-                  >
-                    {liveLink.label}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : null}
-                {repoLink ? (
-                  <a
-                    href={repoLink.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="studio-text-link"
-                  >
-                    {repoLink.label}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : null}
+            </div>
+            <p className="case-role">{project.role}</p>
+            <p className="case-summary">{project.summary}</p>
+            <div className="case-actions">
+              {liveLink ? (
                 <a
-                  href={site.resume.href}
-                  target={site.resume.external ? "_blank" : undefined}
-                  rel={site.resume.external ? "noreferrer" : undefined}
-                  download={
-                    site.resume.external ? undefined : site.resume.downloadName
-                  }
-                  className="studio-text-link"
+                  href={liveLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="button"
                 >
-                  <Download className="h-4 w-4" />
-                  Resume
+                  {liveLink.label}
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
-              </div>
+              ) : null}
+              {repoLink ? (
+                <a
+                  href={repoLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  {repoLink.label}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              ) : null}
+              <a
+                href={site.resume.href}
+                target={site.resume.external ? "_blank" : undefined}
+                rel={site.resume.external ? "noreferrer" : undefined}
+                download={
+                  site.resume.external ? undefined : site.resume.downloadName
+                }
+                className="text-link"
+              >
+                <Download size={15} aria-hidden="true" />
+                Resume
+              </a>
             </div>
+          </div>
 
-            <div className="case-brief">
-              {project.executiveSummary.map((item) => (
-                <article key={item.label} className="case-brief-item">
-                  <p className="studio-eyebrow">{item.label}</p>
-                  <h2>{item.value}</h2>
-                  <p>{item.detail}</p>
-                </article>
-              ))}
-            </div>
+          <div className="case-brief">
+            {project.executiveSummary.map((item) => (
+              <article key={item.label} className="case-brief-item">
+                <p className="case-brief-label">{item.label}</p>
+                <h2>{item.value}</h2>
+                <p>{item.detail}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -159,8 +165,9 @@ export default async function ProjectPage({
             width={project.screenshots[0].width}
             height={project.screenshots[0].height}
             className="case-primary-image"
-            sizes="(max-width: 767px) 92vw, 1320px"
-            priority
+            sizes="(max-width: 767px) 92vw, 1140px"
+            loading="eager"
+            fetchPriority="high"
           />
         </section>
 
@@ -177,17 +184,19 @@ export default async function ProjectPage({
           ))}
         </section>
 
-        <section className="case-workflow">
-          <div>
-            <p className="studio-eyebrow">Product path</p>
-            <h2>The story stays short; the scope stays visible.</h2>
-            <p className="case-copy">{project.solutionSummary}</p>
+        <section className="case-section">
+          <div className="case-section-heading">
+            <div>
+              <p className="editorial-kicker">Product path</p>
+              <h2>The story stays short; the scope stays visible.</h2>
+            </div>
+            <p className="case-section-copy">{project.solutionSummary}</p>
           </div>
 
           <div className="case-workflow-steps">
             {project.workflow.map((step, index) => (
-              <article key={step} className="case-workflow-step">
-                <p className="studio-eyebrow">
+              <article key={step} className="case-step-card">
+                <p className="case-step-num">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p>{step}</p>
@@ -196,20 +205,20 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section className="case-architecture">
+        <section className="case-section">
           <div className="case-section-heading">
             <div>
-              <p className="studio-eyebrow">Architecture</p>
+              <p className="editorial-kicker">Architecture</p>
               <h2>Built as product infrastructure.</h2>
             </div>
-            <p className="case-copy">
+            <p className="case-section-copy">
               The implementation details are grouped around what a reviewer can
               judge: runtime, data, workflow, and credibility.
             </p>
           </div>
-          <div className="case-architecture-grid">
+          <div className="case-card-grid">
             {project.architecture.map((item) => (
-              <article key={item.title} className="case-architecture-item">
+              <article key={item.title} className="case-grid-card">
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
               </article>
@@ -217,21 +226,24 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section className="case-outcomes">
+        <section className="case-section case-outcomes">
           <div className="case-section-heading">
             <div>
-              <p className="studio-eyebrow">Outcomes &amp; boundaries</p>
+              <p className="editorial-kicker">Outcomes &amp; boundaries</p>
               <h2>What the system establishes.</h2>
             </div>
-            <p className="case-copy">
+            <p className="case-section-copy">
               Concrete capabilities and operational boundaries verified in the
               build.
             </p>
           </div>
-          <div className="case-outcomes-grid">
+          <div className="case-card-grid">
             {project.outcomes.map((outcome) => (
-              <article key={outcome.label} className="case-outcome-item">
-                <p className="studio-eyebrow">{outcome.label}</p>
+              <article
+                key={outcome.label}
+                className="case-grid-card case-outcome-item"
+              >
+                <p className="case-brief-label">{outcome.label}</p>
                 <h3>{outcome.value}</h3>
                 <p>{outcome.detail}</p>
               </article>
@@ -239,28 +251,40 @@ export default async function ProjectPage({
           </div>
         </section>
 
-        <section>
-          <h2 className="studio-eyebrow">Product surfaces</h2>
+        <section className="case-section">
+          <p className="editorial-kicker">Product surfaces</p>
           <div className="case-surfaces">
-            {project.screenshots.slice(1, 5).map((shot) => (
-              <figure key={shot.src} className="case-surface">
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  className="case-surface-image"
-                  sizes="(max-width: 767px) 92vw, 660px"
-                />
-                <figcaption>{shot.caption}</figcaption>
-              </figure>
-            ))}
+            {project.screenshots.slice(1, 5).map((shot) => {
+              const cleanSrc = shot.src
+                .replace(
+                  "/projects/draftlens-dashboard.png",
+                  "/studio/draftlens-dashboard.webp",
+                )
+                .replace(
+                  "/projects/draftlens-report.png",
+                  "/studio/draftlens-report.webp",
+                );
+              const isStudioWebp = cleanSrc.startsWith("/studio/");
+              return (
+                <figure key={shot.src} className="case-surface">
+                  <Image
+                    src={cleanSrc}
+                    alt={shot.alt}
+                    width={isStudioWebp ? 1280 : shot.width}
+                    height={isStudioWebp ? 889 : shot.height}
+                    className="case-surface-image"
+                    sizes="(max-width: 767px) 92vw, 560px"
+                  />
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              );
+            })}
           </div>
         </section>
 
         <section className="case-notes">
           <div className="case-notes-group">
-            <p className="studio-eyebrow">Scope &amp; honesty notes</p>
+            <p className="editorial-kicker">Scope &amp; honesty notes</p>
             <h2>What is live, scaffolded, or demo-backed.</h2>
             {project.availabilityNote ? (
               <p className="case-availability-note">
@@ -269,7 +293,7 @@ export default async function ProjectPage({
             ) : null}
           </div>
           <div className="case-notes-group">
-            <p className="studio-eyebrow">Implementation notes</p>
+            <p className="editorial-kicker">Implementation notes</p>
             <h2>Verified boundaries</h2>
             <ul className="case-notes-list">
               {project.buildNotes.map((note) => (
@@ -280,31 +304,29 @@ export default async function ProjectPage({
         </section>
 
         <section className="case-closing">
-          <div className="case-section-heading">
-            <div>
-              <p className="studio-eyebrow">Next step</p>
-              <h2>{project.closingHeading}</h2>
-              <p className="case-copy">{project.closingCopy}</p>
-            </div>
-            <div className="case-links">
-              <a href={`mailto:${site.email}`} className="studio-button">
-                <Mail className="h-4 w-4" />
-                Contact
-              </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="studio-text-link"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <Link href="/#work" className="studio-text-link">
-                More work
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+          <div>
+            <p className="editorial-kicker">Next step</p>
+            <h2>{project.closingHeading}</h2>
+            <p>{project.closingCopy}</p>
+          </div>
+          <div className="case-actions">
+            <a href={`mailto:${site.email}`} className="button">
+              <Mail size={15} aria-hidden="true" />
+              Contact
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              LinkedIn
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <Link href="/#work" className="text-link">
+              More work
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </section>
       </div>

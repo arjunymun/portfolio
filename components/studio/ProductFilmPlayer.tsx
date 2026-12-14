@@ -7,7 +7,20 @@ import {
   SideoutFilmComposition,
   type SideoutFilmProps,
 } from "../motion/SideoutFilmComposition";
-import { useCinematicMotion } from "./useCinematicMotion";
+
+function useCanPlayMotion() {
+  const [enabled, setEnabled] = useState(true);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setEnabled(!media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  return enabled;
+}
 
 export default function ProductFilmPlayer({
   film,
@@ -17,7 +30,8 @@ export default function ProductFilmPlayer({
   const player = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const cinematic = useCinematicMotion();
+  const cinematic = useCanPlayMotion();
+
   useEffect(() => {
     const current = player.current;
     if (!current) return;
@@ -30,7 +44,6 @@ export default function ProductFilmPlayer({
     };
     const pause = () => setPlaying(false);
     const ended = () => {
-      // seekTo(lastFrame) also emits ended; hold the final shot without re-entry.
       if (finished) return;
       finished = true;
       current.seekTo(269);
@@ -55,6 +68,7 @@ export default function ProductFilmPlayer({
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [cinematic]);
+
   return (
     <div
       className="product-film"

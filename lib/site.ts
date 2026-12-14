@@ -66,7 +66,7 @@ export const site: SiteConfig = {
   },
   navigation: [
     { label: "Work", href: "/#work" },
-    { label: "Approach", href: "/#universe" },
+    { label: "About", href: "/#about" },
     { label: "Writing", href: "/blog" },
     { label: "Contact", href: "/#contact" },
   ],

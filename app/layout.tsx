@@ -1,30 +1,24 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { site } from "@/lib/site";
-import "./base.css";
-import "./project-controls.css";
-import "./portfolio-next.css";
-import "./spatial-exhibition.css";
+import "./globals.css";
+import "./home.css";
+import "./editorial.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const display = Funnel_Display({
+  variable: "--font-funnel-display",
   subsets: ["latin"],
-  preload: false,
-});
-
-const syne = Bricolage_Grotesque({
-  variable: "--font-syne",
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const sans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -33,13 +27,19 @@ const themeScript = `
   try {
     const stored = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldUseDark = stored ? stored === "dark" : prefersDark;
-    document.documentElement.classList.toggle("dark", shouldUseDark);
+    document.documentElement.classList.toggle("dark", stored ? stored === "dark" : prefersDark);
   } catch (error) {
     document.documentElement.classList.remove("dark");
   }
 })();
 `;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#141517" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -72,7 +72,8 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   email: `mailto:${site.email}`,
-  jobTitle: "Software Developer · AI Automation · Data Analytics",
+  jobTitle: "Software Developer",
+  knowsAbout: ["Software development", "AI automation", "Data analytics"],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Memorial University of Newfoundland",
@@ -95,27 +96,20 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistMono.variable} ${syne.variable} ${dmSans.variable} scroll-smooth`}
+      className={`${display.variable} ${sans.variable}`}
     >
-      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+      <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
-        >
+        <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="site-frame">
-          <Nav />
-          <div id="main-content" className="relative">
-            {children}
-          </div>
-          <Footer />
-        </div>
+        <Nav />
+        <div id="main-content">{children}</div>
+        <Footer />
       </body>
     </html>
   );

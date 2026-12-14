@@ -9,8 +9,10 @@ interface BlogCardProps {
 }
 
 function formatDate(date: string) {
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date;
-  return new Date(iso).toLocaleDateString("en-US", {
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? `${date}T12:00:00Z`
+    : date;
+  return new Date(normalized).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -20,9 +22,9 @@ function formatDate(date: string) {
 
 export function BlogCard({ slug, meta }: BlogCardProps) {
   return (
-    <article className="writing-note">
+    <article className="blog-card">
       {meta.date ? (
-        <time dateTime={meta.date} className="writing-date">
+        <time dateTime={meta.date} className="blog-date">
           {formatDate(meta.date)}
         </time>
       ) : null}
@@ -30,7 +32,7 @@ export function BlogCard({ slug, meta }: BlogCardProps) {
         <h2>
           <Link href={`/blog/${slug}`}>
             <span>{meta.title}</span>
-            <ArrowUpRight size={22} aria-hidden />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </h2>
         {meta.excerpt ? <p>{meta.excerpt}</p> : null}

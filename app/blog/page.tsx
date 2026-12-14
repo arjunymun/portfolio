@@ -32,39 +32,35 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <main className="studio-editorial">
-      <div className="studio-container">
-        <header className="editorial-index-heading">
-          <p className="studio-eyebrow">Notes from the work</p>
-          <h1>
-            Writing<span>.</span>
-          </h1>
-          <p>
-            Decisions, tradeoffs, and things I am learning while building
-            Sideout, DraftLens, and this portfolio.
+    <main className="editorial-page">
+      <div className="container editorial-container">
+        <header className="editorial-header">
+          <p className="editorial-kicker">Notes from the build</p>
+          <h1>Writing</h1>
+          <p className="editorial-lead">
+            Decisions, tradeoffs, and engineering notes from building Sideout,
+            DraftLens, and this portfolio.
           </p>
         </header>
 
         {posts.length === 0 ? (
-          <section className="writing-notes">
-            <p>
-              No posts are live yet. The first one will document how DraftLens
-              evolved from an AI experiment into a more credible student-facing
-              product.
-            </p>
+          <section className="blog-list">
+            <p className="editorial-lead">No posts are published yet.</p>
           </section>
         ) : (
-          <section className="writing-notes" aria-label="Articles">
+          <section className="blog-list" aria-label="Articles">
             {posts.map((post) => (
               <BlogCard key={post.slug} slug={post.slug} meta={post.meta} />
             ))}
           </section>
         )}
 
-        <Link href="/" className="studio-text-link editorial-back">
-          <ArrowLeft size={16} />
-          Back home
-        </Link>
+        <div>
+          <Link href="/" className="text-link back-link">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back home
+          </Link>
+        </div>
       </div>
     </main>
   );
