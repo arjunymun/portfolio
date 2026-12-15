@@ -16,6 +16,7 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const project = getCaseStudyBySlug(slug);
+  const accent = slug === "sideout" ? "#1c7c68" : "#4b46b5";
 
   return new ImageResponse(
     (
@@ -25,8 +26,8 @@ export default async function Image({
           height: "100%",
           width: "100%",
           background:
-            "linear-gradient(135deg, #070a12 0%, #0b1324 58%, #0e1a30 100%)",
-          color: "#f1f5f9",
+            "linear-gradient(135deg, #2b84b8 0%, #3d9ec9 55%, #84d2dc 100%)",
+          color: "#14204f",
           padding: "48px",
           fontFamily: "sans-serif",
         }}
@@ -37,39 +38,41 @@ export default async function Image({
             flexDirection: "column",
             justifyContent: "space-between",
             width: "100%",
-            borderRadius: "24px",
-            border: "1px solid rgba(148, 163, 184, 0.22)",
+            borderRadius: "6px",
+            border: "3px solid #14204f",
+            background: "#f4f5f6",
+            boxShadow: "12px 12px 0px #14204f",
             padding: "48px",
-            background: "rgba(13, 19, 34, 0.88)",
           }}
         >
           <div
             style={{
               fontSize: 22,
-              color: "#38bdf8",
+              fontWeight: 600,
+              color: accent,
             }}
           >
             {project?.kicker ?? "Case study"}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div
               style={{
-                fontSize: 70,
-                lineHeight: 1.02,
-                fontWeight: 600,
-                letterSpacing: "-0.025em",
-                color: "#f1f5f9",
+                fontSize: 74,
+                lineHeight: 1.0,
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                color: "#14204f",
               }}
             >
               {project?.title ?? "Project"}
             </div>
             <div
               style={{
-                fontSize: 29,
+                fontSize: 28,
                 lineHeight: 1.32,
                 maxWidth: "940px",
-                color: "#94a3b8",
+                color: "#434e74",
               }}
             >
               {project?.summary ??
@@ -82,16 +85,15 @@ export default async function Image({
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              paddingTop: "24px",
-              borderTop: "1px solid rgba(148, 163, 184, 0.18)",
+              paddingTop: "22px",
+              borderTop: "2px solid #14204f",
               fontSize: 22,
-              color: "#94a3b8",
+              color: "#14204f",
+              fontWeight: 600,
             }}
           >
             <div>{project?.status ?? "Case study"}</div>
-            <div style={{ color: "#2dd4bf", fontWeight: 500 }}>
-              Arjun Yadav · arjuny@mun.ca
-            </div>
+            <div style={{ color: "#e0582b" }}>Arjun Yadav · arjuny@mun.ca</div>
           </div>
         </div>
       </div>

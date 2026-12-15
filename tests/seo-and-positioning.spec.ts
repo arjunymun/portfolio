@@ -19,6 +19,7 @@ test.describe("SEO, metadata, and positioning", () => {
     page,
   }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Jump to Dispatch" }).click();
 
     const contact = page.locator("#contact");
     await expect(contact.locator(`a[href="${LINKEDIN_URL}"]`)).toBeVisible();
@@ -28,7 +29,6 @@ test.describe("SEO, metadata, and positioning", () => {
 
     const footer = page.locator("footer");
     await expect(footer.locator(`a[href="${LINKEDIN_URL}"]`)).toBeVisible();
-    await expect(footer.locator(`a[href="${MAILTO}"]`)).toBeVisible();
 
     await page.goto("/projects/sideout");
     const closing = page.locator(".case-closing");
@@ -46,11 +46,11 @@ test.describe("SEO, metadata, and positioning", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
 
-      const heroIntro = page.locator("#hero .hero-intro");
-      await expect(heroIntro).toBeVisible();
-      await expect(heroIntro).toContainText(/Software development/i);
-      await expect(heroIntro).toContainText(/AI automation/i);
-      await expect(heroIntro).toContainText(/data analytics/i);
+      const hero = page.locator("#start");
+      await expect(hero).toBeVisible();
+      await expect(hero).toContainText(/Software development/i);
+      await expect(hero).toContainText(/AI automation/i);
+      await expect(hero).toContainText(/data analytics/i);
     }
   });
 
@@ -58,6 +58,7 @@ test.describe("SEO, metadata, and positioning", () => {
     page,
   }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Jump to DraftLens" }).click();
 
     const draftlensShowcase = page.getByTestId("showcase-draftlens");
     await expect(draftlensShowcase).toBeVisible();

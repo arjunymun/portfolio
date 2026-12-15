@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { site } from "@/lib/site";
 
 export function Nav() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <header className="site-header">
       <nav className="container site-nav" aria-label="Main navigation">
-        <Link href="/#hero" prefetch={false} className="site-brand">
-          {site.name}
+        <Link href="/" prefetch={false} className="site-brand">
+          arjunyadav<span className="brand-dot" aria-hidden="true">.</span>
         </Link>
 
         <ul className="site-links">
@@ -30,7 +34,7 @@ export function Nav() {
 
         <div className="site-tools">
           <a
-            className="button button-quiet site-resume"
+            className="chart-btn site-resume"
             href={site.resume.href}
             download={
               site.resume.external ? undefined : site.resume.downloadName

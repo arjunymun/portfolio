@@ -1,48 +1,33 @@
 /* ---------------------------------------------------------------------------
-   Editorial Routes: Case Studies, Writing Index, Blog Articles, 404
+   Editorial Routes — Print-Meets-Screen Chart Aesthetic
 --------------------------------------------------------------------------- */
 .editorial-page {
-  position: relative;
-  padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
-}
-
-.editorial-page::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 460px;
-  pointer-events: none;
-  background:
-    radial-gradient(600px 260px at 82% 8%, var(--glow-cyan), transparent 72%),
-    radial-gradient(480px 240px at 18% 12%, var(--glow-indigo), transparent 72%);
-}
-
-.editorial-page > .container {
-  position: relative;
-  z-index: 1;
+  padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 108px);
 }
 
 .editorial-container {
   display: grid;
-  gap: clamp(36px, 5vw, 56px);
+  gap: clamp(32px, 4.5vw, 52px);
 }
 
 .editorial-header {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   max-width: 68ch;
 }
 
 .editorial-kicker {
-  color: var(--accent-cyan);
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0.02em;
 }
 
 .editorial-header h1 {
   font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem);
-  line-height: 1.06;
+  font-weight: 800;
+  line-height: 1.04;
 }
 
 .editorial-lead {
@@ -57,18 +42,19 @@
 .case-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 28px 48px;
+  gap: 28px 44px;
   align-items: start;
 }
 
 .case-hero-main {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .case-role {
+  font-family: var(--font-mono);
   color: var(--ink-soft);
-  font-size: var(--step-0);
+  font-size: 0.875rem;
 }
 
 .case-summary {
@@ -82,40 +68,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 20px;
+  gap: 10px 18px;
   padding-top: 6px;
 }
 
 .case-brief {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .case-brief-item {
-  position: relative;
-  overflow: hidden;
   padding: 18px 20px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--surface);
-}
-
-.case-brief-item::before,
-.case-step-card::before,
-.case-grid-card::before,
-.case-closing::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 1px;
-  background: var(--card-top-sheen);
-  pointer-events: none;
+  box-shadow: 0 4px 0 var(--ink);
 }
 
 .case-brief-label {
-  color: var(--ink-soft);
-  font-size: var(--step--1);
+  font-family: var(--font-mono);
+  color: var(--copper);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .case-brief-item h2 {
@@ -131,11 +105,11 @@
 }
 
 .case-primary-media {
-  border: 1px solid var(--rule);
-  border-radius: 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--sunken);
-  padding: clamp(12px, 2vw, 24px);
-  box-shadow: var(--screen-shadow);
+  padding: clamp(10px, 1.8vw, 20px);
+  box-shadow: var(--card-shadow);
 }
 
 .case-primary-image {
@@ -144,8 +118,8 @@
   max-height: 760px;
   object-fit: cover;
   object-position: top center;
-  border-radius: 12px;
-  border: 1px solid var(--rule);
+  border-radius: 2px;
+  border: 1.5px solid var(--ink);
   background: var(--surface);
 }
 
@@ -153,8 +127,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 36px;
-  padding-block: 32px;
-  border-block: 1px solid var(--rule);
+  padding-block: 30px;
+  border-block: 1.5px solid var(--ink);
 }
 
 .case-context-item h2 {
@@ -170,7 +144,7 @@
 
 .case-section {
   display: grid;
-  gap: 24px;
+  gap: 22px;
 }
 
 .case-section-heading {
@@ -193,24 +167,24 @@
 
 .case-workflow-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 16px;
 }
 
 .case-step-card,
 .case-grid-card {
-  position: relative;
-  overflow: hidden;
   padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--surface);
+  box-shadow: 0 4px 0 var(--ink);
 }
 
 .case-step-num {
-  color: var(--accent-cyan);
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  color: var(--copper);
+  font-size: 0.78rem;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 
@@ -250,10 +224,11 @@
   margin: 0;
   display: grid;
   gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
+  padding: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--surface);
+  box-shadow: 0 5px 0 var(--ink);
 }
 
 .case-surface-image {
@@ -262,8 +237,8 @@
   max-height: 460px;
   object-fit: cover;
   object-position: top center;
-  border-radius: 10px;
-  border: 1px solid var(--rule);
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
 }
 
 .case-surface figcaption {
@@ -275,8 +250,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 48px;
-  padding-block: 32px;
-  border-block: 1px solid var(--rule);
+  padding-block: 30px;
+  border-block: 1.5px solid var(--ink);
 }
 
 .case-notes-group h2 {
@@ -287,7 +262,7 @@
 
 .case-availability-note {
   padding-left: 16px;
-  border-left: 2px solid var(--accent-teal);
+  border-left: 3px solid var(--teal);
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
@@ -302,18 +277,16 @@
 }
 
 .case-closing {
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px 40px;
-  padding: clamp(24px, 3.5vw, 40px);
-  border: 1px solid var(--rule);
-  border-radius: 20px;
+  padding: clamp(24px, 3.5vw, 38px);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--surface);
-  box-shadow: var(--screen-shadow);
+  box-shadow: var(--card-shadow);
 }
 
 .case-closing h2 {
@@ -333,21 +306,22 @@
 --------------------------------------------------------------------------- */
 .blog-list {
   display: grid;
-  border-top: 1px solid var(--rule);
+  border-top: 1.5px solid var(--ink);
 }
 
 .blog-card {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 10px 32px;
   align-items: baseline;
-  padding-block: 28px;
-  border-bottom: 1px solid var(--rule);
+  padding-block: 26px;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .blog-date {
+  font-family: var(--font-mono);
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 .blog-card h2 {
@@ -358,14 +332,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: color 160ms;
+  transition: color 140ms;
 }
 
 .blog-card h2 a:hover {
-  color: var(--accent-cyan);
+  color: var(--copper);
   text-decoration: underline;
-  text-decoration-color: var(--accent-cyan);
-  text-underline-offset: 5px;
+  text-decoration-color: var(--copper);
+  text-underline-offset: 4px;
 }
 
 .blog-card p {
@@ -384,11 +358,12 @@
   display: grid;
   gap: 14px;
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .editorial-article-header h1 {
   font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  font-weight: 800;
   line-height: 1.08;
 }
 
@@ -418,7 +393,7 @@
 
 .editorial-prose strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .editorial-prose ul,
@@ -432,23 +407,24 @@
 .editorial-prose a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--accent-cyan);
+  text-decoration-color: var(--copper);
   text-underline-offset: 4px;
 }
 
 .editorial-prose code {
   padding: 2px 6px;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
   background: var(--sunken);
   color: var(--ink);
-  font-size: 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
 }
 
 .editorial-prose pre {
   padding: 16px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: var(--sunken);
   overflow-x: auto;
 }
@@ -456,7 +432,7 @@
 .editorial-prose blockquote {
   margin: 0;
   padding-left: 18px;
-  border-left: 2px solid var(--accent-cyan);
+  border-left: 3px solid var(--copper);
   color: var(--ink);
 }
 
@@ -471,6 +447,11 @@
   display: grid;
   gap: 16px;
   max-width: 56ch;
+  padding: 32px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
 }
 
 .editorial-not-found-inner h1 {

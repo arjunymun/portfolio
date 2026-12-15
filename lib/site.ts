@@ -65,7 +65,7 @@ export const site: SiteConfig = {
     downloadName: resumeIsExternal ? undefined : "Arjun-Yadav-Resume.pdf",
   },
   navigation: [
-    { label: "Work", href: "/#work" },
+    { label: "Work", href: "/#sideout" },
     { label: "About", href: "/#about" },
     { label: "Writing", href: "/blog" },
     { label: "Contact", href: "/#contact" },

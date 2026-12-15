@@ -7,12 +7,9 @@ export function ThemeToggle() {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem("theme");
-      document.documentElement.classList.toggle(
-        "dark",
-        stored ? stored === "dark" : true,
-      );
+      document.documentElement.classList.toggle("dark", stored === "dark");
     } catch {
-      document.documentElement.classList.add("dark");
+      document.documentElement.classList.remove("dark");
     }
   }, []);
 
@@ -20,7 +17,7 @@ export function ThemeToggle() {
     <button
       aria-label="Toggle color theme"
       className="icon-button"
-      title="Toggle color theme"
+      title="Switch Day / Night"
       onClick={() => {
         const root = document.documentElement;
         const nextIsDark = !root.classList.contains("dark");

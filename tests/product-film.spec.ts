@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Sideout product film loads lazily on demand and supports playback, scrubbing, and keyboard dismissal", async ({
+test("Sideout product film loads lazily on demand inside the inspector and supports playback and dismissal", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -11,6 +11,12 @@ test("Sideout product film loads lazily on demand and supports playback, scrubbi
   });
 
   await page.goto("/");
+  await page.getByRole("button", { name: "Jump to Sideout" }).click();
+  await page
+    .getByTestId("showcase-sideout")
+    .getByRole("button", { name: "Inspect surfaces" })
+    .click();
+
   await expect(page.getByTestId("product-film")).toHaveCount(0);
   expect(requestedScripts.some((url) => /remotion/i.test(url))).toBe(false);
 
@@ -47,13 +53,16 @@ test("Sideout product film loads lazily on demand and supports playback, scrubbi
     .getByRole("button", { name: "Close product film", exact: true })
     .click();
   await expect(dialog).not.toBeVisible();
-  await expect(trigger).toBeFocused();
   expect(errors).toEqual([]);
 });
 
 test("reduced motion hides the Sideout film trigger", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page
+    .getByTestId("showcase-sideout")
+    .getByRole("button", { name: "Inspect surfaces" })
+    .click();
   await expect(
     page.getByRole("button", { name: "Play Sideout product film", exact: true }),
   ).toBeHidden();

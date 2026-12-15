@@ -48,4 +48,4 @@ This portfolio refresh follows the same lesson. I do not want to show projects a
 2. what tradeoffs shaped it
 3. why the implementation choices matter
 
-That is why DraftLens now leads the site as a featured case study. It is the clearest example of the kind of work I want to keep doing: product-minded engineering with a strong frontend, honest constraints, and clear storytelling.
+That is why DraftLens sits alongside Sideout as an engineering case study: structured AI pipelines, honest constraints, and verifiable outputs over hype.

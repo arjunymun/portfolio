@@ -11,11 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test",
-    "assets:studio": "node scripts/prepare-studio-assets.mjs",
-    "capture:studio": "node scripts/capture-studio.mjs",
-    "motion:studio": "npm --prefix motion-studio run dev -- --no-open --port=3102",
-    "motion:check": "npm --prefix motion-studio run lint"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@remotion/google-fonts": "4.0.534",
