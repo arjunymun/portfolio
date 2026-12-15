@@ -26,6 +26,7 @@ export interface SiteConfig {
   availability: string;
   email: string;
   github: string;
+  linkedin: string;
   description: string;
   resume: ResumeLink;
   navigation: NavItem[];
@@ -38,7 +39,8 @@ export interface SiteConfig {
 }
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "https://portfolio-navy-three-96.vercel.app";
 const configuredResumeUrl = process.env.NEXT_PUBLIC_RESUME_URL?.trim();
 const resumeHref = configuredResumeUrl || "/resume.pdf";
 const resumeIsExternal = /^https?:\/\//.test(resumeHref);
@@ -47,14 +49,15 @@ export const site: SiteConfig = {
   name: "Arjun Yadav",
   shortName: "Arjun",
   url: siteUrl,
-  role: "Full-stack developer",
+  role: "Software Development · AI Automation · Data Analytics",
   location: "St. John's, Newfoundland and Labrador",
   availability:
-    "Open to internships, junior engineering roles, and collaborative product work.",
+    "Open to software engineering, AI automation, and data analytics roles.",
   email: "arjuny@mun.ca",
   github: "https://github.com/arjunymun",
+  linkedin: "https://www.linkedin.com/in/arjunyadav-dev/",
   description:
-    "Portfolio of Arjun Yadav, a full-stack developer building cinematic product systems across real-world operations software, practical AI workflows, and case-study storytelling.",
+    "Portfolio of Arjun Yadav — Software Development, AI Automation, and Data Analytics. Featuring Sideout (multi-surface venue operating system) and DraftLens (AI document analysis and citation verification pipeline).",
   resume: {
     label: "Download resume",
     href: resumeHref,
@@ -62,12 +65,17 @@ export const site: SiteConfig = {
     downloadName: resumeIsExternal ? undefined : "Arjun-Yadav-Resume.pdf",
   },
   navigation: [
-    { label: "Work", href: "/#work" },
-    { label: "Universe", href: "/#universe" },
+    { label: "Work", href: "/#sideout" },
+    { label: "About", href: "/#about" },
     { label: "Writing", href: "/blog" },
     { label: "Contact", href: "/#contact" },
   ],
   socialLinks: [
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/arjunyadav-dev/",
+      external: true,
+    },
     { label: "GitHub", href: "https://github.com/arjunymun", external: true },
     { label: "Email", href: "mailto:arjuny@mun.ca", external: true },
     {
@@ -77,21 +85,24 @@ export const site: SiteConfig = {
     },
   ],
   seo: {
-    title: "Arjun Yadav | Full-stack Developer",
+    title: "Arjun Yadav | Software Development · AI Automation · Data Analytics",
     description:
-      "Cinematic product portfolio for Arjun Yadav, featuring Sideout and DraftLens: two flagship full-stack products spanning venue operations software, customer retention systems, and trust-first AI workflows.",
+      "Portfolio of Arjun Yadav, a Memorial University CS graduate building full-stack web products, AI automation pipelines, and data analytics systems — featuring Sideout and DraftLens.",
     keywords: [
       "Arjun Yadav",
-      "full-stack developer",
-      "Next.js portfolio",
-      "Sideout",
-      "pickleball club software",
-      "venue operations software",
-      "DraftLens",
-      "essay feedback app",
+      "software developer",
+      "AI automation",
+      "data analytics",
+      "Next.js",
       "TypeScript",
-      "frontend developer",
-      "product engineer",
+      "Python",
+      "FastAPI",
+      "OpenAI Responses API",
+      "pgvector",
+      "SQL",
+      "Power BI",
+      "Sideout",
+      "DraftLens",
     ],
   },
 };

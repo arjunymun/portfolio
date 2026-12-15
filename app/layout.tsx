@@ -1,28 +1,36 @@
-import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono, Syne } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Instrument_Serif,
+  Inter_Tight,
+  JetBrains_Mono,
+} from "next/font/google";
 
-import { CosmicBackdropIsland } from "@/components/layout/CosmicBackdropIsland";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./world.css";
+import "./editorial.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -30,17 +38,25 @@ const themeScript = `
 (() => {
   try {
     const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldUseDark = stored ? stored === "dark" : prefersDark;
-    document.documentElement.classList.toggle("dark", shouldUseDark);
+    document.documentElement.classList.toggle("dark", stored === "dark");
   } catch (error) {
     document.documentElement.classList.remove("dark");
   }
 })();
 `;
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1428" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: site.seo.title,
     template: `%s | ${site.name}`,
@@ -61,6 +77,27 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: "Software Developer",
+  knowsAbout: ["Software development", "AI automation", "Data analytics"],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Memorial University of Newfoundland",
+  },
+  sameAs: [site.linkedin, site.github],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "St. John's",
+    addressRegion: "NL",
+    addressCountry: "CA",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -70,24 +107,20 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistMono.variable} ${syne.variable} ${dmSans.variable} scroll-smooth`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+      <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
-        >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="site-frame">
-          <CosmicBackdropIsland />
-          <Nav />
-          <div id="main-content" className="relative">
-            {children}
-          </div>
-          <Footer />
-        </div>
+        <Nav />
+        <div id="main-content">{children}</div>
+        <Footer />
       </body>
     </html>
   );

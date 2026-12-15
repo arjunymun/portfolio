@@ -1,51 +1,7 @@
-export interface CtaLink {
-  label: string;
-  href: string;
-  external?: boolean;
-}
-
-export interface HeroContent {
-  eyebrow: string;
-  title: string;
-  intro: string;
-  summary: string;
-  highlights: Array<{
-    label: string;
-    value: string;
-  }>;
-  primaryCta: CtaLink;
-  secondaryCta: CtaLink;
-  preview: {
-    label: string;
-    title: string;
-    description: string;
-    bullets: string[];
-    badge: string;
-    imageSrc: string;
-    imageAlt: string;
-    imageWidth: number;
-    imageHeight: number;
-  };
-}
-
-export interface ProofItem {
-  label: string;
-  value: string;
-  description: string;
-}
-
 export interface CapabilityGroup {
   title: string;
   summary: string;
   items: string[];
-}
-
-export interface ExperienceItem {
-  period: string;
-  title: string;
-  org: string;
-  summary: string;
-  bullets: string[];
 }
 
 export interface ProjectLink {
@@ -111,257 +67,43 @@ export interface ProjectCaseStudy extends ProjectSummary {
   closingCopy?: string;
 }
 
-export interface CinemaProof {
-  label: string;
-  value: string;
-  detail: string;
-}
-
-export interface UniverseNode {
-  label: string;
-  detail: string;
-  tone: "teal" | "amber" | "rose" | "violet" | "steel";
-}
-
-export const hero: HeroContent = {
-  eyebrow: "Portfolio",
-  title: "I build thoughtful web products with strong frontend craft.",
-  intro:
-    "I'm Arjun Yadav, a full-stack developer with a bachelor's in computer science from Memorial University of Newfoundland.",
-  summary:
-    "My strongest work right now spans two different lanes: trust-first AI workflows like DraftLens and real-world operations software like Sideout. I care about typed systems, calm interfaces, and product stories that feel believable under scrutiny.",
-  highlights: [
-    {
-      label: "Current focus",
-      value: "Flagship-quality product systems",
-    },
-    {
-      label: "Core stack",
-      value: "Next.js, TypeScript, Supabase",
-    },
-    {
-      label: "Range",
-      value: "AI workflows and commercial operations software",
-    },
-  ],
-  primaryCta: {
-    label: "View flagship projects",
-    href: "/#work",
-  },
-  secondaryCta: {
-    label: "Browse GitHub",
-    href: "https://github.com/arjunymun",
-    external: true,
-  },
-  preview: {
-    label: "Lead flagship",
-    title: "Sideout",
-    description:
-      "A premium operator-grade pickleball club OS shaped by a real family-run venue in Dehradun, with guest browsing, bookings, memberships, packs, credits, offers, and operator retention workflows in one system.",
-    bullets: [
-      "Public marketing, customer routes, and admin/operator surfaces in one Next.js codebase",
-      "India-first pricing, wallet value, memberships, and offers shaped around repeat play",
-      "Supabase runtime with Stripe and WhatsApp-ready scaffolding for a believable live business system",
-    ],
-    badge: "Live multi-surface product",
-    imageSrc: "/projects/sideout-landing.png",
-    imageAlt: "Sideout landing page with premium venue positioning and repeat-play metrics",
-    imageWidth: 1280,
-    imageHeight: 5960,
-  },
-};
-
-export const proofItems: ProofItem[] = [
-  {
-    label: "Product range",
-    value: "AI workflow to venue OS",
-    description:
-      "The portfolio now shows both intelligent document products and real-world commerce and operations software.",
-  },
-  {
-    label: "Frontend discipline",
-    value: "Editorial UI with product fidelity",
-    description:
-      "I care about interfaces that feel intentional, readable, and convincing before they try to impress.",
-  },
-  {
-    label: "System design",
-    value: "Storefront to admin console",
-    description:
-      "I like builds where marketing, customer, and operator surfaces share one clear domain model.",
-  },
-  {
-    label: "Current focus",
-    value: "Work that holds up in review",
-    description:
-      "The goal is not just shipping code, but shipping projects that stand up to real product questions.",
-  },
-];
-
-export const cinemaHero = {
-  eyebrow: "Full-stack product cinema",
-  title: "I turn product ideas into systems you can feel.",
-  intro:
-    "Arjun Yadav is a full-stack developer building polished, reviewable products across venue operations and trust-first AI workflows.",
-  signal: "Sideout + DraftLens are the proof: two flagship builds, real workflows, fewer empty claims.",
-  chips: ["Next.js 16", "TypeScript", "Supabase", "OpenAI", "Stripe", "PWA"],
-};
-
-export const cinemaProof: CinemaProof[] = [
-  {
-    label: "Live scope",
-    value: "3 product surfaces",
-    detail: "Sideout covers public marketing, customer flows, and operator workflows.",
-  },
-  {
-    label: "Business logic",
-    value: "Bookings to credits",
-    detail: "Venue value is modeled through packs, memberships, offers, wallet credits, and approvals.",
-  },
-  {
-    label: "AI workflow",
-    value: "Upload to report",
-    detail: "DraftLens turns essays into structured feedback, citation signals, saved history, and rewrites.",
-  },
-  {
-    label: "Backend posture",
-    value: "Auth, data, APIs",
-    detail: "Both flagships are shaped around persistence, runtime behavior, and deployment constraints.",
-  },
-  {
-    label: "Frontend craft",
-    value: "Cinematic UX",
-    detail: "The portfolio itself is now built as a product surface, not a pile of paragraphs.",
-  },
-  {
-    label: "Career target",
-    value: "Junior product engineer",
-    detail: "Open to internships, junior engineering roles, and teams that value taste plus execution.",
-  },
-];
-
-export const universeNodes: UniverseNode[] = [
-  {
-    label: "Sideout",
-    detail: "Venue OS",
-    tone: "teal",
-  },
-  {
-    label: "DraftLens",
-    detail: "AI writing workflow",
-    tone: "violet",
-  },
-  {
-    label: "Commerce",
-    detail: "Stripe, packs, memberships",
-    tone: "amber",
-  },
-  {
-    label: "Data",
-    detail: "Supabase auth and records",
-    tone: "steel",
-  },
-  {
-    label: "Trust",
-    detail: "Citations, fallback, privacy",
-    tone: "rose",
-  },
-  {
-    label: "Interface",
-    detail: "Product-grade frontends",
-    tone: "teal",
-  },
-];
-
 export const capabilityGroups: CapabilityGroup[] = [
   {
-    title: "Frontend systems",
+    title: "Software development",
     summary:
-      "I enjoy building interfaces that feel intentional, readable, and resilient across breakpoints.",
+      "Full-stack web systems built from typed React and Next.js interfaces down to PostgreSQL schemas, auth, and commerce flows.",
     items: [
       "Next.js App Router",
       "TypeScript",
-      "Tailwind CSS v4",
-      "Responsive editorial layouts",
-      "Multi-surface product UI",
-      "Metadata and social sharing surfaces",
+      "React",
+      "Supabase auth & RLS",
+      "PostgreSQL schema design",
+      "Stripe & PWA commerce systems",
     ],
   },
   {
-    title: "Back-end and integrations",
+    title: "AI automation & pipelines",
     summary:
-      "I am most comfortable when a project needs both UI clarity and real product plumbing behind it.",
+      "Verified LLM workflows engineered around structured schemas, semantic retrieval, external checks, and repeatable evaluation.",
     items: [
-      "Supabase auth, RLS, and storage",
-      "Route handlers and server components",
-      "Structured content and domain models",
-      "Stripe and provider scaffolding",
-      "Runtime fallback planning",
-      "Deployment-friendly environment handling",
+      "OpenAI Responses API",
+      "Python FastAPI services",
+      "pgvector semantic retrieval",
+      "Crossref & OpenAlex verification",
+      "Structured 20-case eval suites",
+      "Deterministic fallback design",
     ],
   },
   {
-    title: "Product thinking",
+    title: "Data analytics & product systems",
     summary:
-      "The projects I keep are the ones where the user problem, the business logic, and the presentation all connect.",
+      "Turning relational domain models and user activity into retention metrics, operator intelligence, and clear technical writing.",
     items: [
-      "Feature scoping for v1 products",
-      "Case-study writing",
-      "Demo-friendly UX",
-      "Retention and value-system modeling",
-      "Proof-driven portfolio storytelling",
-      "Iteration through shipped personal work",
-    ],
-  },
-];
-
-export const experience: ExperienceItem[] = [
-  {
-    period: "2026",
-    title: "Built Sideout",
-    org: "Independent product project",
-    summary:
-      "Turned a real family-run pickleball venue in Dehradun into a serious multi-surface software product with public marketing, customer value flows, and operator retention tooling.",
-    bullets: [
-      "Modeled bookings, packs, memberships, credits, offers, and operator workflows around repeat play instead of treating the venue like a generic scheduler.",
-      "Built customer and admin surfaces that share one domain model, making the product read like a real business system instead of a demo stack.",
-      "Used the project to prove range beyond AI tooling into commerce, customer intelligence, and software for a physical business.",
-    ],
-  },
-  {
-    period: "2026",
-    title: "Built DraftLens",
-    org: "Independent product project",
-    summary:
-      "Turned a simple essay-feedback idea into a fuller product surface with auth, uploads, report history, citation checks, rewrites, and demo-mode resilience.",
-    bullets: [
-      "Shipped a real product flow instead of a one-page feature demo.",
-      "Balanced AI-assisted analysis with fallback logic so the app stays explorable without paid API calls.",
-      "Used the build as both a technical project and a portfolio-grade case-study candidate.",
-    ],
-  },
-  {
-    period: "2026",
-    title: "Reframed this portfolio",
-    org: "Personal brand and frontend system work",
-    summary:
-      "Rebuilt the site around stronger writing, clearer proof, a real content model, and a more career-useful presentation of projects.",
-    bullets: [
-      "Replaced placeholder copy with stronger project storytelling and clearer proof.",
-      "Added project detail routing, social metadata, and reusable content types.",
-      "Focused on calmer motion, stronger first-fold readability, and more convincing work presentation.",
-    ],
-  },
-  {
-    period: "2024 to now",
-    title: "Self-directed engineering practice",
-    org: "Coursework, experiments, and personal builds",
-    summary:
-      "The through-line in my work has been using personal builds to strengthen core engineering habits and turn ideas into better-finished products.",
-    bullets: [
-      "Kept iterating on JavaScript and TypeScript side projects while improving Git and deployment workflows.",
-      "Used smaller experiments to build confidence before tackling larger product-shaped apps.",
-      "Treat personal work as a proving ground for stronger frontend, backend, and communication skills.",
+      "SQL modeling & retention metrics",
+      "Power BI & Tableau dashboards",
+      "Python data workflows",
+      "Operator intelligence surfaces",
+      "Case-study & technical writing",
     ],
   },
 ];
@@ -413,29 +155,29 @@ const sideoutAdminCustomers: ProjectScreenshot = {
 
 const draftLensLanding: ProjectScreenshot = {
   src: "/projects/draftlens-landing.png",
-  alt: "DraftLens landing page with hero copy and feature cards",
+  alt: "DraftLens landing page positioning the AI document analysis and citation verification pipeline",
   width: 1440,
   height: 1600,
   caption:
-    "The landing page frames DraftLens as a credible writing product instead of a vague AI tool.",
+    "The landing surface frames DraftLens around structured verification and explicit confidence boundaries rather than vague AI claims.",
 };
 
 const draftLensDashboard: ProjectScreenshot = {
-  src: "/projects/draftlens-dashboard.png",
-  alt: "DraftLens demo dashboard with upload flow and previous analyses",
-  width: 1440,
-  height: 1700,
+  src: "/studio/draftlens-dashboard.webp",
+  alt: "DraftLens demo workspace showing document intake, pipeline runs, and saved report history",
+  width: 1280,
+  height: 889,
   caption:
-    "The demo dashboard keeps the product explorable even before Supabase and OpenAI are wired in.",
+    "The workspace exposes document ingestion, report history, and a seeded demo path when external APIs are unavailable.",
 };
 
 const draftLensReport: ProjectScreenshot = {
-  src: "/projects/draftlens-report.png",
-  alt: "DraftLens report page with rubric scores and citation verification",
-  width: 1440,
-  height: 2200,
+  src: "/studio/draftlens-report.webp",
+  alt: "DraftLens structured analysis report with schema-validated scoring and Crossref/OpenAlex citation confidence",
+  width: 1280,
+  height: 889,
   caption:
-    "The report page turns analysis output into a UI a student can actually work through.",
+    "The report view turns schema-validated extraction and Crossref/OpenAlex lookups into inspectable confidence states.",
 };
 
 export const projects: ProjectSummary[] = [
@@ -444,13 +186,13 @@ export const projects: ProjectSummary[] = [
     title: "Sideout",
     kicker: "Operator-grade venue OS",
     summary:
-      "A premium pickleball club operating system shaped by a real family-run venue in Dehradun, combining guest-friendly booking, memberships, packs, wallet credits, offers, and operator retention workflows in one product.",
-    role: "Product strategy, frontend, backend, and case-study direction",
+      "A multi-surface pickleball club operating system shaped by a real family-run venue in Dehradun — uniting public booking, a wallet and pack ledger, memberships, offers, and operator retention analytics in one typed system.",
+    role: "Product architecture, full-stack engineering, and data modeling",
     year: "2026",
-    status: "Lead flagship case study",
+    status: "Primary flagship case study",
     stack: ["Next.js 16", "TypeScript", "Supabase", "Stripe", "PWA"],
     takeaway:
-      "The strongest part of Sideout is that it models the business behind a venue: member value, booking rules, operator approvals, and repeat-play behavior in one system.",
+      "The strongest part of Sideout is that it models the business behind a venue: a unified wallet ledger, booking rules, operator approvals, and retention analytics in one system.",
     featured: true,
     detailPage: true,
     image: sideoutLanding,
@@ -471,15 +213,23 @@ export const projects: ProjectSummary[] = [
   {
     slug: "draftlens",
     title: "DraftLens",
-    kicker: "Trust-first writing workflow",
+    kicker: "AI document & citation pipeline",
     summary:
-      "A full-stack academic writing feedback app that scores essays, checks citation signals, saves reports, and offers rewrite help without hiding behind AI hype.",
-    role: "Product design, frontend, backend, and case-study direction",
+      "An AI document analysis and citation verification pipeline built with Python FastAPI, OpenAI Responses API, pgvector, Crossref/OpenAlex lookups, and a 20-case evaluation suite — turning unstructured documents into schema-validated reports with explicit confidence states.",
+    role: "AI pipeline architecture, backend APIs, evals, and full-stack interface",
     year: "2026",
-    status: "Second flagship case study",
-    stack: ["Next.js 16", "TypeScript", "Supabase", "OpenAI", "Tailwind CSS"],
+    status: "Secondary engineering case study",
+    stack: [
+      "Python",
+      "FastAPI",
+      "OpenAI Responses API",
+      "pgvector",
+      "Crossref / OpenAlex",
+      "Next.js",
+      "TypeScript",
+    ],
     takeaway:
-      "The strongest part of DraftLens is the complete workflow: document upload, structured analysis, saved report history, and a polished report surface built around trust.",
+      "DraftLens is engineered around verification and repeatability: structured extraction, external bibliographic checks, pgvector retrieval, and 20-case evals rather than an unverified prompt wrapper.",
     featured: true,
     detailPage: true,
     image: draftLensLanding,
@@ -497,46 +247,6 @@ export const projects: ProjectSummary[] = [
       },
     ],
   },
-  {
-    slug: "portfolio-system",
-    title: "Editorial portfolio system",
-    kicker: "Personal site as product surface",
-    summary:
-      "This site is deliberately treated like a product: typed content modules, stronger metadata, editorial layout decisions, and project storytelling that reads clearly for recruiters and collaborators.",
-    role: "Content modeling, UI direction, and implementation",
-    year: "2026",
-    status: "Live portfolio refresh",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    takeaway:
-      "I wanted the portfolio itself to prove judgment in writing, layout, and system design instead of just listing technologies.",
-    links: [
-      {
-        label: "View repo",
-        href: "https://github.com/arjunymun/portfolio",
-        external: true,
-      },
-    ],
-  },
-  {
-    slug: "github-shelf",
-    title: "GitHub project shelf",
-    kicker: "Smaller experiments and coursework",
-    summary:
-      "A collection of smaller builds, experiments, and in-progress ideas that helped me build momentum toward stronger end-to-end product work.",
-    role: "Ongoing self-directed learning",
-    year: "2024 to now",
-    status: "Active archive",
-    stack: ["JavaScript", "Node.js", "Git", "TypeScript"],
-    takeaway:
-      "Not every repo deserves a full case study, but the archive shows steady iteration and growing ambition.",
-    links: [
-      {
-        label: "Open GitHub profile",
-        href: "https://github.com/arjunymun",
-        external: true,
-      },
-    ],
-  },
 ];
 
 export const homepageFlagships = projects.filter((project) => project.featured);
@@ -549,29 +259,29 @@ export const caseStudies: ProjectCaseStudy[] = [
         label: "Built",
         value: "A multi-surface venue operating system",
         detail:
-          "Marketing, booking, wallet value, memberships, offers, and operator workflows live in one product story.",
+          "Public storefront, booking flows, a wallet and pack ledger, memberships, offers, and operator retention analytics live in one system.",
       },
       {
         label: "Technical surface",
-        value: "Next.js 16, Supabase, Stripe, PWA",
+        value: "Next.js 16, TypeScript, Supabase, Stripe, PWA",
         detail:
-          "The system is structured around auth, shared domain data, commerce scaffolding, and installable customer behavior.",
+          "Structured around auth, a shared relational domain model, commerce scaffolding, and installable customer behavior.",
       },
       {
         label: "Strongest proof",
-        value: "It models the business, not just the schedule",
+        value: "It models the ledger and retention, not just slots",
         detail:
-          "Repeat play, manual approvals, credits, inactive customers, and operator nudges are treated as core product behavior.",
+          "Repeat play, manual approvals, wallet credits, expiring packs, inactive customers, and operator nudges are core product behavior.",
       },
     ],
     problem:
-      "Single-venue clubs do not just sell open court time. They sell habits, member value, better repeat behavior, and reasons to come back. A simple booking layer was not enough to reflect how a real venue actually runs.",
+      "Single-venue clubs do not just sell open court time. They manage a repeat-play ledger of packs, credits, memberships, manual booking exceptions, and player retention. A standalone court calendar could not reflect how a real venue operates.",
     audience:
-      "Venue owners, operators, and regular players at a premium pickleball club, especially in a business that needs bookings, offers, credits, and customer memory to work together.",
+      "Venue owners, front-desk operators, and regular players at a pickleball club where bookings, wallet credits, offers, and customer memory must stay consistent.",
     challenge:
-      "The hard part was not making a nice landing page or a court schedule. It was connecting storefront, customer value flows, and operator actions without collapsing into a generic dashboard or a shallow booking clone.",
+      "The hard part was connecting storefront discovery, customer commerce flows, and operator retention analytics around one source of truth without collapsing into a generic dashboard or a shallow booking clone.",
     solutionSummary:
-      "Sideout turns a real family-run venue in Dehradun into a repeat-play operating system with public marketing, customer booking and value flows, and an operator console for approvals, retention, and customer intelligence.",
+      "Sideout turns a real family-run venue in Dehradun into a multi-surface venue OS with public marketing, customer booking and wallet ledger flows, and an operator console for approvals, occupancy visibility, and retention actions.",
     workflow: [
       "Guests can browse availability, offers, and venue positioning before creating an account.",
       "After sign-in, customers move through live bookings, wallet credits, packs, memberships, and offer-led repeat-play flows.",
@@ -670,117 +380,117 @@ export const caseStudies: ProjectCaseStudy[] = [
     executiveSummary: [
       {
         label: "Built",
-        value: "A trust-first academic feedback workflow",
+        value: "An AI document & citation verification pipeline",
         detail:
-          "Upload, parsing, rubric scoring, citation confidence, report history, and rewrite support work as one journey.",
+          "Document parsing, semantic retrieval, schema-validated analysis, bibliographic confidence checks, and 20-case evaluation work as one pipeline.",
       },
       {
         label: "Technical surface",
-        value: "Next.js 16, Supabase, OpenAI, external metadata checks",
+        value: "Python FastAPI, OpenAI Responses API, pgvector, Next.js",
         detail:
-          "The product combines app routes, auth, persistence, AI-assisted analysis, fallback behavior, and source checks.",
+          "Combines FastAPI orchestration, pgvector retrieval, Crossref/OpenAlex verification, deterministic fallback, and a typed TypeScript frontend.",
       },
       {
         label: "Strongest proof",
-        value: "AI output becomes usable product UI",
+        value: "Verified outputs instead of an unguarded wrapper",
         detail:
-          "The report is structured into scores, priorities, citations, and revision actions instead of a vague generated blob.",
+          "Every run produces schema-validated diagnostics, explicit citation confidence states, and regression-tested behavior across 20 eval cases.",
       },
     ],
     problem:
-      "Students often get feedback that is either too vague to revise from, too grammar-only to improve the argument, or too AI-heavy to trust. I wanted a product that felt more like a structured writing coach than a detector or magic box.",
+      "Generic LLM wrappers return fluent prose without structural guarantees, hallucinate or rubber-stamp bibliographic references, and break silently when prompts or external models drift. Reviewing long-form documents reliably requires verifiable structure and honest uncertainty.",
     audience:
-      "Students who need clearer revision guidance, especially when they are balancing argument quality, citation quality, and cleaner writing under deadline pressure.",
+      "Reviewers, researchers, and writers who need structured document diagnostics, traceable citation verification signals, and repeatable pipeline behavior under real constraints.",
     challenge:
-      "The hardest part was not generating text. It was making the product feel credible: uploads had to be smooth, the analysis needed structure, citation checks had to communicate confidence instead of fake certainty, and the app had to remain demoable even when expensive dependencies were missing.",
+      "The core engineering challenge was reliability across unreliable dependencies: extracting clean text and reference blocks from DOCX/PDF files, enforcing strict output schemas, surfacing Crossref and OpenAlex lookup uncertainty honestly, and keeping the pipeline testable with deterministic fallback and automated evals.",
     solutionSummary:
-      "DraftLens combines document parsing, rubric scoring, citation-verification signals, saved report history, and paragraph-level rewrite help inside one student-facing workflow.",
+      "DraftLens pairs a Python FastAPI pipeline (OpenAI Responses API, pgvector retrieval, Crossref/OpenAlex verification, and a 20-case eval suite) with a Next.js and Supabase workspace that turns raw documents into auditable reports.",
     workflow: [
-      "Students upload a DOCX or text-based PDF and optionally add a title.",
-      "The app extracts essay content, references, and citation signals from the file.",
-      "A scoring pipeline generates an overall score, rubric breakdown, strengths, and highest-priority fixes.",
-      "Crossref and OpenAlex checks provide source-confidence signals rather than pretending to guarantee citation truth.",
-      "The finished report is saved with rewrite suggestions and a focused rewrite lab for one passage at a time.",
+      "A DOCX or text-based PDF is ingested and normalized into structured document sections and extracted bibliographic references.",
+      "Relevant rubric criteria and document passages are indexed and retrieved via pgvector to ground analysis in specific evidence.",
+      "The Python FastAPI service calls the OpenAI Responses API with strict JSON schema validation—or routes to deterministic fallback logic when offline—to produce scored diagnostics and priority fixes.",
+      "Extracted citations are checked against Crossref and OpenAlex metadata APIs and classified into matched, possible-match, not-found, or malformed confidence states.",
+      "Source files are deleted after processing completes, while structured reports and targeted passage rewrites persist to the user workspace and are regression-checked against a 20-case eval suite.",
     ],
     architecture: [
       {
-        title: "App Router foundation",
+        title: "Python FastAPI orchestration",
         detail:
-          "Next.js 16 App Router handles the marketing pages, dashboard, report surfaces, and route handlers in one codebase.",
+          "A dedicated FastAPI service handles document parsing, chunking, pipeline orchestration, schema validation, and deterministic fallback execution.",
       },
       {
-        title: "Auth, storage, and persistence",
+        title: "OpenAI Responses API & structured outputs",
         detail:
-          "Supabase powers authentication, per-user history, storage, and the structured report records shown in the dashboard.",
+          "Analysis runs through the OpenAI Responses API with typed schemas so downstream UI and persistence layers receive predictable fields rather than raw markdown blobs.",
       },
       {
-        title: "Analysis pipeline",
+        title: "pgvector semantic retrieval",
         detail:
-          "The app parses essay files, scores them against a structured rubric, and returns organized report data instead of one long blob of prose.",
+          "PostgreSQL with pgvector indexes document chunks and rubric context to anchor diagnostic feedback and passage-level rewrites in retrieved text.",
       },
       {
-        title: "AI with a fallback plan",
+        title: "Crossref & OpenAlex citation verifier",
         detail:
-          "OpenAI-assisted analysis improves the report quality when available, but the product also supports fallback logic and a seeded demo workspace so it still explains itself locally.",
+          "External bibliographic lookups resolve DOIs, titles, and author metadata into explicit confidence tiers (matched, possible-match, not-found, malformed) rather than false binary claims.",
       },
       {
-        title: "Citation verification layer",
+        title: "20-case evaluation suite",
         detail:
-          "Crossref and OpenAlex lookups turn the bibliography into a confidence table with matched, possible-match, not-found, and malformed states.",
+          "A structured 20-case eval harness validates schema adherence, citation classification boundaries, and fallback behavior across edge-case inputs.",
       },
       {
-        title: "Privacy-minded product behavior",
+        title: "Privacy-first persistence & Next.js UI",
         detail:
-          "The original uploaded file is stored briefly for processing and then deleted after analysis completes, while the dashboard keeps structured summaries instead of the full essay body.",
+          "Supabase stores authenticated report history while deleting uploaded source files post-analysis, paired with a Next.js TypeScript workspace and seeded demo mode.",
       },
     ],
     outcomes: [
       {
-        label: "End-to-end scope",
-        value: "Auth to saved report",
+        label: "Pipeline architecture",
+        value: "Ingest to verified report",
         detail:
-          "The build covers the full journey from file upload to dashboard history and rewrite follow-up.",
+          "Connects document parsing, pgvector retrieval, FastAPI orchestration, external citation APIs, and persistent report history in one workflow.",
       },
       {
-        label: "Demo resilience",
-        value: "Usable without paid APIs",
+        label: "Evaluation discipline",
+        value: "20-case automated eval suite",
         detail:
-          "A seeded demo workspace and fallback mode make the product presentable even before every external dependency is configured.",
+          "Tests structured extraction quality, confidence state handling, and edge-case stability rather than relying on manual spot checks.",
       },
       {
-        label: "Trust signal",
-        value: "Confidence-first citations",
+        label: "Resilience & fallback",
+        value: "Deterministic fallback + seeded demo",
         detail:
-          "The citation table communicates uncertainty honestly instead of pretending metadata checks are perfect.",
+          "The hosted demo workspace remains explorable and deterministic fallback keeps the pipeline inspectable without paid API keys.",
       },
       {
-        label: "Privacy choice",
-        value: "Delete source files after processing",
+        label: "Privacy boundary",
+        value: "Source files deleted post-run",
         detail:
-          "The product is designed to keep the report history useful without keeping the original essay around unnecessarily.",
+          "Uploaded documents are removed after extraction and scoring complete, retaining only structured report metadata and short excerpts.",
       },
     ],
     lessons: [
-      "Shipping a demo-friendly fallback path matters almost as much as the main happy path for a portfolio project.",
-      "AI features become more trustworthy when the surrounding UX explains the structure, confidence, and limitations clearly.",
-      "The best student-facing product decisions in this build were about clarity and restraint, not about adding more model output.",
-      "DraftLens still matters in the portfolio because it shows a very different kind of judgment from Sideout: trust, structure, and believable AI-assisted workflow design.",
+      "AI reliability comes from boundaries around the model—schemas, retrieval, external lookups, and evals—rather than prompt wording alone.",
+      "Exposing explicit confidence states (matched, possible match, not found, malformed) builds far more trust than pretending metadata APIs have 100% recall.",
+      "A 20-case evaluation suite and deterministic fallback turn an LLM prototype into something reviewable under engineering scrutiny.",
+      "Pairing DraftLens with Sideout demonstrates range across both AI automation pipelines and commercial full-stack operations software.",
     ],
     buildNotes: [
-      "The app supports DOCX uploads and text-based PDFs for a tighter v1 surface area.",
-      "Saved report history keeps structured feedback and short excerpts instead of the full essay body.",
-      "A rewrite lab lets the student revise one passage at a time without turning the product into a full essay generator.",
-      "The report surfaces use labels like matched, possible match, and not found to avoid overclaiming what the citation checks know.",
+      "The hosted live URL serves the seeded demo workspace so reviewers can inspect report flows immediately without credentials.",
+      "Pipeline architecture reflects the upgraded Python FastAPI, OpenAI Responses API, pgvector, and 20-case eval stack alongside the Next.js/Supabase web surface.",
+      "DOCX and text-based PDFs are supported for reliable text and reference extraction without OCR noise.",
+      "Citation verification reports confidence signals derived from Crossref and OpenAlex metadata, not absolute proof of source validity.",
     ],
     screenshots: [draftLensLanding, draftLensDashboard, draftLensReport],
     availabilityNote:
-      "The hosted product is live, so this case study can point to a working app alongside the repo and screenshots.",
+      "The hosted link runs the seeded demo workspace alongside the repository and screenshots; deterministic fallback runs when live API credentials are omitted.",
     screenshotIntro:
-      "I wanted the case study to show the product where the work is easiest to judge: positioning, the workspace, and the actual report UI.",
+      "The visual surfaces show the pipeline from entry point to report inspection: system positioning, document intake workspace, and confidence-graded report output.",
     closingHeading:
-      "DraftLens still matters because it shows a different kind of product judgment.",
+      "DraftLens proves AI features can be engineered like verifiable systems.",
     closingCopy:
-      "Where Sideout proves commercial and operational range, DraftLens proves that I can make AI-assisted workflows feel structured, credible, and worth trusting.",
+      "Where Sideout demonstrates multi-surface commerce and operator analytics, DraftLens demonstrates structured LLM orchestration, external verification, and evaluation discipline.",
   },
 ];
 

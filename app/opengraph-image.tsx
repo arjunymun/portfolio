@@ -18,9 +18,9 @@ export default function Image() {
           height: "100%",
           width: "100%",
           background:
-            "linear-gradient(135deg, #f5efe6 0%, #ede4d8 48%, #d5eeea 100%)",
-          color: "#1f1a17",
-          padding: "56px",
+            "linear-gradient(135deg, #2b84b8 0%, #3d9ec9 55%, #84d2dc 100%)",
+          color: "#14204f",
+          padding: "48px",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,44 +30,56 @@ export default function Image() {
             flexDirection: "column",
             justifyContent: "space-between",
             width: "100%",
-            borderRadius: "36px",
-            border: "1px solid rgba(31, 26, 23, 0.12)",
-            background: "rgba(251, 248, 243, 0.88)",
-            padding: "44px",
+            borderRadius: "6px",
+            border: "3px solid #14204f",
+            background: "#f4f5f6",
+            boxShadow: "12px 12px 0px #14204f",
+            padding: "48px",
           }}
         >
           <div
             style={{
-              fontSize: 24,
-              textTransform: "uppercase",
-              letterSpacing: "0.28em",
-              color: "#b37a42",
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              fontSize: 22,
+              fontWeight: 600,
+              color: "#434e74",
             }}
           >
-            Editorial portfolio
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <div
               style={{
-                fontSize: 68,
-                lineHeight: 1.02,
-                fontWeight: 700,
-                maxWidth: "800px",
+                width: 12,
+                height: 12,
+                borderRadius: 999,
+                background: "#e0582b",
+              }}
+            />
+            <div>Software Development · AI Automation · Data Analytics</div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div
+              style={{
+                fontSize: 78,
+                lineHeight: 1.0,
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                color: "#14204f",
               }}
             >
-              Arjun Yadav
+              Arjun Yadav.
             </div>
             <div
               style={{
-                fontSize: 34,
-                lineHeight: 1.25,
+                fontSize: 30,
+                lineHeight: 1.32,
                 maxWidth: "920px",
-                color: "#4a413b",
+                color: "#434e74",
               }}
             >
-              Full-stack developer building thoughtful web products across real-world
-              operations software, practical AI workflows, and product-minded systems.
+              Full-stack products, verified AI pipelines, and operational
+              analytics — St. John&apos;s, NL.
             </div>
           </div>
 
@@ -76,12 +88,17 @@ export default function Image() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              fontSize: 24,
-              color: "#4a413b",
+              paddingTop: "22px",
+              borderTop: "2px solid #14204f",
+              fontSize: 22,
+              color: "#14204f",
+              fontWeight: 600,
             }}
           >
-            <div>Featuring Sideout and DraftLens, two flagship case studies</div>
-            <div style={{ color: "#0b4f49", fontWeight: 700 }}>arjunymun</div>
+            <div>Featuring Sideout &amp; DraftLens</div>
+            <div style={{ color: "#e0582b" }}>
+              linkedin.com/in/arjunyadav-dev · arjuny@mun.ca
+            </div>
           </div>
         </div>
       </div>

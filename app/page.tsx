@@ -1,17 +1,19 @@
-import { CaseStudyTunnel } from "@/components/sections/v2/CaseStudyTunnel";
-import { CinematicHero } from "@/components/sections/v2/CinematicHero";
-import { FinalContact } from "@/components/sections/v2/FinalContact";
-import { ProductUniverse } from "@/components/sections/v2/ProductUniverse";
-import { ProofCockpit } from "@/components/sections/v2/ProofCockpit";
+import { getAllPosts } from "@/lib/blog";
+import { capabilityGroups, homepageFlagships } from "@/lib/content";
+import { PortfolioWorld } from "@/components/world/PortfolioWorld";
 
-export default function Home() {
+export default function HomePage() {
+  const posts = getAllPosts().slice(0, 3);
+  const sideout = homepageFlagships.find((item) => item.slug === "sideout");
+  const draftlens = homepageFlagships.find((item) => item.slug === "draftlens");
+
   return (
-    <main className="relative z-10">
-      <CinematicHero />
-      <ProductUniverse />
-      <CaseStudyTunnel />
-      <ProofCockpit />
-      <FinalContact />
-    </main>
+    <PortfolioWorld
+      sideout={sideout ?? null}
+      draftlens={draftlens ?? null}
+      projects={homepageFlagships}
+      capabilities={capabilityGroups}
+      posts={posts}
+    />
   );
 }

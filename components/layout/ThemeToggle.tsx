@@ -1,12 +1,23 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useEffect } from "react";
 
 export function ThemeToggle() {
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("theme");
+      document.documentElement.classList.toggle("dark", stored === "dark");
+    } catch {
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
   return (
     <button
       aria-label="Toggle color theme"
-      className="secondary-button !h-11 !w-11 !border-white/10 !bg-white/8 !p-0 !text-white hover:!text-[#e8a55e]"
+      className="icon-button"
+      title="Switch Day / Night"
       onClick={() => {
         const root = document.documentElement;
         const nextIsDark = !root.classList.contains("dark");
@@ -15,13 +26,13 @@ export function ThemeToggle() {
         try {
           window.localStorage.setItem("theme", nextIsDark ? "dark" : "light");
         } catch {
-          // Ignore localStorage failures and keep the in-memory toggle behavior.
+          // Storage blocked; theme still applies for the current session.
         }
       }}
       type="button"
     >
-      <Moon className="h-4 w-4 dark:hidden" />
-      <Sun className="hidden h-4 w-4 dark:block" />
+      <Moon className="theme-icon-light" size={16} aria-hidden="true" />
+      <Sun className="theme-icon-dark" size={16} aria-hidden="true" />
     </button>
   );
 }

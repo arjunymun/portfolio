@@ -9,33 +9,35 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "@react-three/postprocessing": "^3.0.4",
-    "@tailwindcss/typography": "^0.5.19",
-    "framer-motion": "^12.34.0",
+    "@remotion/google-fonts": "4.0.534",
+    "@remotion/player": "4.0.534",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.574.0",
-    "next": "16.1.6",
+    "next": "16.3.8",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "three": "^0.184.0",
+    "remotion": "4.0.534",
+    "three": "^0.186.1",
     "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "tailwindcss": "^4",
+    "eslint-config-next": "16.3.8",
+    "prettier": "^3.9.9",
+    "sharp": "^0.35.5",
     "typescript": "^5"
   }
 }
