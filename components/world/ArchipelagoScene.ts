@@ -4,10 +4,13 @@ import {
   INSPECT_PRESETS,
   LANDMARKS,
   MAP_PRESET,
+  STOP_ORDER,
   TOUR_PRESETS,
   type StopId,
   type WorldMode,
 } from "./world-data";
+
+const TOUR_PRESET_LIST = STOP_ORDER.map((id) => TOUR_PRESETS[id]);
 
 export interface ProjectedPin {
   id: Exclude<StopId, "start">;
@@ -17,6 +20,7 @@ export interface ProjectedPin {
 }
 
 export interface WorldCallbacks {
+  getTourProgress: () => number;
   onReady: () => void;
   onFallback: () => void;
   onHudUpdate: (
@@ -29,7 +33,6 @@ export interface WorldController {
   setStop: (stop: StopId) => void;
   setMode: (mode: WorldMode, inspectProject?: "sideout" | "draftlens") => void;
   setNight: (night: boolean) => void;
-  focusLandmark: (id: Exclude<StopId, "start">) => void;
   dispose: () => void;
 }
 
@@ -171,13 +174,39 @@ export function createArchipelagoWorld(
     opacity: 0.85,
   });
 
-  const disposables: Array<{ dispose: () => void }> = [
+  const disposables = new Set<{ dispose: () => void }>([
     gradientMap,
     inkLineMat,
-  ];
+  ]);
+  const toonMaterials = new Map<string, THREE.MeshToonMaterial>();
+  const edgeGeometries = new Map<string, THREE.EdgesGeometry>();
   const nightWindows: THREE.MeshStandardMaterial[] = [];
   const nightGlowObjects: Array<{ mat: THREE.MeshBasicMaterial; max: number }> =
     [];
+
+  function getToonMaterial(color: string) {
+    let mat = toonMaterials.get(color);
+    if (!mat) {
+      mat = new THREE.MeshToonMaterial({
+        color,
+        gradientMap,
+      });
+      toonMaterials.set(color, mat);
+      disposables.add(mat);
+    }
+    return mat;
+  }
+
+  function getEdgeGeometry(geometry: THREE.BufferGeometry, threshold: number) {
+    const key = `${geometry.uuid}:${threshold}`;
+    let edges = edgeGeometries.get(key);
+    if (!edges) {
+      edges = new THREE.EdgesGeometry(geometry, threshold);
+      edgeGeometries.set(key, edges);
+      disposables.add(edges);
+    }
+    return edges;
+  }
 
   function addCelMesh(
     parent: THREE.Object3D,
@@ -192,26 +221,19 @@ export function createArchipelagoWorld(
       receiveShadow?: boolean;
     },
   ) {
-    const material = new THREE.MeshToonMaterial({
-      color,
-      gradientMap,
-    });
+    const material = getToonMaterial(color);
     const mesh = new THREE.Mesh(geometry, material);
     if (opts?.pos) mesh.position.set(...opts.pos);
     if (opts?.rot) mesh.rotation.set(...opts.rot);
     mesh.castShadow = opts?.castShadow ?? true;
     mesh.receiveShadow = opts?.receiveShadow ?? true;
     parent.add(mesh);
-    disposables.push(geometry, material);
+    disposables.add(geometry);
 
     if (opts?.outline !== false) {
-      const edges = new THREE.EdgesGeometry(
-        geometry,
-        opts?.edgeThreshold ?? 22,
-      );
+      const edges = getEdgeGeometry(geometry, opts?.edgeThreshold ?? 22);
       const line = new THREE.LineSegments(edges, inkLineMat);
       mesh.add(line);
-      disposables.push(edges);
     }
     return mesh;
   }
@@ -234,13 +256,18 @@ export function createArchipelagoWorld(
     const mesh = new THREE.Mesh(geom, mat);
     mesh.position.set(...pos);
     mesh.rotation.y = rotY;
-    const edges = new THREE.EdgesGeometry(geom, 20);
+    const edges = getEdgeGeometry(geom, 20);
     mesh.add(new THREE.LineSegments(edges, inkLineMat));
     parent.add(mesh);
     nightWindows.push(mat);
-    disposables.push(geom, mat, edges);
+    disposables.add(geom);
+    disposables.add(mat);
     return mesh;
   }
+
+  const treeTrunkGeom = new THREE.CylinderGeometry(0.08, 0.12, 0.65, 7);
+  const treeConeLowGeom = new THREE.ConeGeometry(0.46, 0.85, 7);
+  const treeConeHighGeom = new THREE.ConeGeometry(0.35, 0.72, 7);
 
   function addTree(
     parent: THREE.Object3D,
@@ -253,20 +280,21 @@ export function createArchipelagoWorld(
     const tree = new THREE.Group();
     tree.position.set(x, y, z);
     tree.scale.setScalar(scale);
-    addCelMesh(
-      tree,
-      new THREE.CylinderGeometry(0.08, 0.12, 0.65, 7),
-      "#7b563c",
-      { pos: [0, 0.32, 0], outline: true },
-    );
-    addCelMesh(tree, new THREE.ConeGeometry(0.46, 0.85, 7), foliageColor, {
+    addCelMesh(tree, treeTrunkGeom, "#7b563c", {
+      pos: [0, 0.32, 0],
+      outline: true,
+    });
+    addCelMesh(tree, treeConeLowGeom, foliageColor, {
       pos: [0, 0.9, 0],
     });
-    addCelMesh(tree, new THREE.ConeGeometry(0.35, 0.72, 7), foliageColor, {
+    addCelMesh(tree, treeConeHighGeom, foliageColor, {
       pos: [0, 1.32, 0],
     });
     parent.add(tree);
   }
+
+  const pierDeckGeom = new THREE.BoxGeometry(1.1, 0.14, 2.5);
+  const pierPostGeom = new THREE.CylinderGeometry(0.07, 0.08, 0.72, 6);
 
   function addPier(
     parent: THREE.Object3D,
@@ -277,17 +305,14 @@ export function createArchipelagoWorld(
     const pier = new THREE.Group();
     pier.position.set(x, 0.28, z);
     pier.rotation.y = rotY;
-    addCelMesh(pier, new THREE.BoxGeometry(1.1, 0.14, 2.5), "#b58457", {
+    addCelMesh(pier, pierDeckGeom, "#b58457", {
       pos: [0, 0.12, 1.2],
     });
     for (const px of [-0.45, 0.45]) {
       for (const pz of [0.55, 1.45, 2.25]) {
-        addCelMesh(
-          pier,
-          new THREE.CylinderGeometry(0.07, 0.08, 0.72, 6),
-          "#6f4f36",
-          { pos: [px, -0.05, pz] },
-        );
+        addCelMesh(pier, pierPostGeom, "#6f4f36", {
+          pos: [px, -0.05, pz],
+        });
       }
     }
     parent.add(pier);
@@ -313,8 +338,11 @@ export function createArchipelagoWorld(
   const water = new THREE.Mesh(waterGeom, waterMat);
   water.rotation.x = -Math.PI / 2;
   water.position.set(1, 0, -13);
+  water.castShadow = false;
+  water.receiveShadow = false;
   scene.add(water);
-  disposables.push(waterGeom, waterMat);
+  disposables.add(waterGeom);
+  disposables.add(waterMat);
 
   function addSteppedIsland(
     pos: [number, number, number],
@@ -463,7 +491,8 @@ export function createArchipelagoWorld(
     cone.rotation.z = fx < 0 ? -0.35 : 0.35;
     sideout.group.add(cone);
     nightGlowObjects.push({ mat: coneMat, max: 0.22 });
-    disposables.push(coneGeom, coneMat);
+    disposables.add(coneGeom);
+    disposables.add(coneMat);
   }
   addTree(sideout.group, -2.9, sY - 0.18, 1.45, 1.05, "#479662");
   addTree(sideout.group, 2.55, sY - 0.18, 1.15, 0.9, "#5aa971");
@@ -550,24 +579,29 @@ export function createArchipelagoWorld(
   }
 
   // 20-Case Eval Bar Array across Front Terrace
-  const evalBars: Array<{ mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial }> =
-    [];
+  const evalBarGeom = new THREE.BoxGeometry(0.095, 1, 0.14);
+  const evalBarEdges = getEdgeGeometry(evalBarGeom, 20);
+  disposables.add(evalBarGeom);
+  const evalBars: Array<{
+    mesh: THREE.Mesh;
+    mat: THREE.MeshStandardMaterial;
+    baseHeight: number;
+  }> = [];
   for (let i = 0; i < 20; i++) {
     const barH = 0.22 + ((i * 37) % 7) * 0.065;
-    const geom = new THREE.BoxGeometry(0.095, barH, 0.14);
     const mat = new THREE.MeshStandardMaterial({
       color: i % 3 === 0 ? "#38bdf8" : "#6366f1",
       emissive: i % 3 === 0 ? "#38bdf8" : "#6366f1",
       emissiveIntensity: 0.35,
       roughness: 0.35,
     });
-    const bar = new THREE.Mesh(geom, mat);
+    const bar = new THREE.Mesh(evalBarGeom, mat);
+    bar.scale.y = barH;
     bar.position.set(-1.35 + i * 0.142, dY + barH / 2, 1.45);
-    const edges = new THREE.EdgesGeometry(geom, 20);
-    bar.add(new THREE.LineSegments(edges, inkLineMat));
+    bar.add(new THREE.LineSegments(evalBarEdges, inkLineMat));
     draftlens.group.add(bar);
-    evalBars.push({ mesh: bar, mat });
-    disposables.push(geom, mat, edges);
+    evalBars.push({ mesh: bar, mat, baseHeight: barH });
+    disposables.add(mat);
   }
 
   // =========================================================================
@@ -587,6 +621,7 @@ export function createArchipelagoWorld(
     { x: -0.05, z: -0.65, h: 1.75, color: "#e0582b", roof: "#1f2b47" },
     { x: 1.25, z: -0.25, h: 1.55, color: "#2d9d8f", roof: "#2b3959" },
   ];
+  const smokePuffGeom = new THREE.IcosahedronGeometry(0.14, 0);
   const smokePuffs: Array<{ mesh: THREE.Mesh; basePos: [number, number, number]; offset: number }> = [];
   for (const [idx, house] of houses.entries()) {
     addCelMesh(
@@ -619,7 +654,7 @@ export function createArchipelagoWorld(
       for (let s = 0; s < 4; s++) {
         const puff = addCelMesh(
           harbour.group,
-          new THREE.IcosahedronGeometry(0.14, 0),
+          smokePuffGeom,
           "#f8fafc",
           { pos: [house.x + 0.28, hY + house.h + 1.0, house.z - 0.15] },
         );
@@ -697,7 +732,8 @@ export function createArchipelagoWorld(
   lanternMesh.add(new THREE.LineSegments(lanternEdges, inkLineMat));
   cape.group.add(lanternMesh);
   nightWindows.push(lanternMat);
-  disposables.push(lanternGeom, lanternMat, lanternEdges);
+  disposables.add(lanternGeom);
+  disposables.add(lanternMat);
 
   addCelMesh(cape.group, new THREE.ConeGeometry(0.48, 0.48, 10), "#dc4a38", {
     pos: [0, cY + 4.1, 0],
@@ -721,7 +757,8 @@ export function createArchipelagoWorld(
     beam.rotation.z = dir * (Math.PI / 2);
     beamRig.add(beam);
     nightGlowObjects.push({ mat: beamMat, max: 0.26 });
-    disposables.push(beamGeom, beamMat);
+    disposables.add(beamGeom);
+    disposables.add(beamMat);
   }
 
   // Keeper's Cottage beside Lighthouse
@@ -746,15 +783,17 @@ export function createArchipelagoWorld(
     [-12, 13.8, -32, 1.15],
     [12, 14.2, -34, 1.0],
   ];
+  const cloudBaseGeom = new THREE.BoxGeometry(2.6, 0.55, 1.15);
+  const cloudCapGeom = new THREE.BoxGeometry(1.4, 0.48, 0.95);
   for (const [cx, cy, cz, cs] of cloudSpots) {
     const cGroup = new THREE.Group();
     cGroup.position.set(cx, cy, cz);
     cGroup.scale.setScalar(cs);
-    addCelMesh(cGroup, new THREE.BoxGeometry(2.6, 0.55, 1.15), "#ffffff", {
+    addCelMesh(cGroup, cloudBaseGeom, "#ffffff", {
       pos: [0, 0, 0],
       castShadow: false,
     });
-    addCelMesh(cGroup, new THREE.BoxGeometry(1.4, 0.48, 0.95), "#ffffff", {
+    addCelMesh(cGroup, cloudCapGeom, "#ffffff", {
       pos: [-0.25, 0.42, 0],
       castShadow: false,
     });
@@ -763,6 +802,7 @@ export function createArchipelagoWorld(
   }
 
   // Flapping Seagulls
+  const gullWingGeom = new THREE.BoxGeometry(0.32, 0.04, 0.12);
   const gulls: Array<{
     group: THREE.Group;
     left: THREE.Mesh;
@@ -774,17 +814,14 @@ export function createArchipelagoWorld(
   }> = [];
   for (let i = 0; i < 6; i++) {
     const gGroup = new THREE.Group();
-    const wingGeom = new THREE.BoxGeometry(0.32, 0.04, 0.12);
-    const leftWing = addCelMesh(gGroup, wingGeom, "#ffffff", {
+    const leftWing = addCelMesh(gGroup, gullWingGeom, "#ffffff", {
       pos: [-0.16, 0, 0],
       castShadow: false,
     });
-    const rightWing = addCelMesh(
-      gGroup,
-      new THREE.BoxGeometry(0.32, 0.04, 0.12),
-      "#ffffff",
-      { pos: [0.16, 0, 0], castShadow: false },
-    );
+    const rightWing = addCelMesh(gGroup, gullWingGeom, "#ffffff", {
+      pos: [0.16, 0, 0],
+      castShadow: false,
+    });
     scene.add(gGroup);
     gulls.push({
       group: gGroup,
@@ -821,7 +858,8 @@ export function createArchipelagoWorld(
   wakeRing.rotation.x = -Math.PI / 2;
   wakeRing.position.set(0, 0.04, -1.0);
   shuttle.add(wakeRing);
-  disposables.push(wakeRing.geometry, wakeRing.material);
+  disposables.add(wakeRing.geometry);
+  disposables.add(wakeRing.material);
   scene.add(shuttle);
 
   // =========================================================================
@@ -832,6 +870,12 @@ export function createArchipelagoWorld(
   let activeInspect: "sideout" | "draftlens" = "sideout";
   let targetNight = document.documentElement.classList.contains("dark") ? 1 : 0;
   let currentNight = targetNight;
+  let nightDirty = true;
+
+  const sunDayColor = new THREE.Color("#fff6e6");
+  const sunNightColor = new THREE.Color("#7ea4e8");
+  const inkDayColor = new THREE.Color("#14204f");
+  const inkNightColor = new THREE.Color("#070d1f");
 
   const targetCamPos = new THREE.Vector3(...TOUR_PRESETS.start.position);
   const targetLookAt = new THREE.Vector3(...TOUR_PRESETS.start.lookAt);
@@ -907,12 +951,15 @@ export function createArchipelagoWorld(
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
 
+  let viewportWidth = 1280;
+  let viewportHeight = 800;
+
   const resize = () => {
     const rect = container.getBoundingClientRect();
-    const w = Math.max(1, Math.floor(rect.width));
-    const h = Math.max(1, Math.floor(rect.height));
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    viewportWidth = Math.max(1, Math.floor(rect.width));
+    viewportHeight = Math.max(1, Math.floor(rect.height));
+    renderer.setSize(viewportWidth, viewportHeight, false);
+    camera.aspect = viewportWidth / viewportHeight;
     camera.updateProjectionMatrix();
   };
   resize();
@@ -925,44 +972,60 @@ export function createArchipelagoWorld(
   let elapsed = 0;
   let prevTime = performance.now();
   const projVec = new THREE.Vector3();
+  const projectedPins: ProjectedPin[] = LANDMARKS.map((lm) => ({
+    id: lm.id,
+    x: 0,
+    y: 0,
+    visible: false,
+  }));
+  const telemetry = { heading: 0, altitude: 0 };
 
   const onContextLost = (e: Event) => {
     e.preventDefault();
     cancelAnimationFrame(rafId);
+    rafId = 0;
     callbacks.onFallback();
   };
   canvas.addEventListener("webglcontextlost", onContextLost);
 
   const tick = (now: number) => {
     if (disposed) return;
+    if (document.hidden) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(tick);
 
     const dt = Math.min((now - prevTime) / 1000, 0.05);
     prevTime = now;
-    if (document.hidden) return;
-
     elapsed += dt;
-
-    // Day/Night smooth blend
-    currentNight += (targetNight - currentNight) * Math.min(1, dt * 4.5);
-    currentSky.copy(daySky).lerp(nightSky, currentNight);
-    fog.color.copy(currentSky);
-    waterUniforms.uNight.value = currentNight;
     waterUniforms.uTime.value = elapsed;
-    waterUniforms.uHorizon.value.copy(currentSky);
 
-    hemiLight.intensity = THREE.MathUtils.lerp(0.95, 0.34, currentNight);
-    sunLight.intensity = THREE.MathUtils.lerp(1.25, 0.48, currentNight);
-    sunLight.color.set("#fff6e6").lerp(new THREE.Color("#7ea4e8"), currentNight);
-    inkLineMat.color
-      .set("#14204f")
-      .lerp(new THREE.Color("#070d1f"), currentNight);
+    // Day/Night smooth blend (skipped once converged)
+    if (nightDirty) {
+      if (Math.abs(targetNight - currentNight) < 0.0005) {
+        currentNight = targetNight;
+        nightDirty = false;
+      } else {
+        currentNight += (targetNight - currentNight) * Math.min(1, dt * 4.5);
+      }
 
-    for (const mat of nightWindows) {
-      mat.emissiveIntensity = THREE.MathUtils.lerp(0.05, 1.35, currentNight);
-    }
-    for (const item of nightGlowObjects) {
-      item.mat.opacity = THREE.MathUtils.lerp(0.03, item.max, currentNight);
+      currentSky.copy(daySky).lerp(nightSky, currentNight);
+      fog.color.copy(currentSky);
+      waterUniforms.uNight.value = currentNight;
+      waterUniforms.uHorizon.value.copy(currentSky);
+
+      hemiLight.intensity = THREE.MathUtils.lerp(0.95, 0.34, currentNight);
+      sunLight.intensity = THREE.MathUtils.lerp(1.25, 0.48, currentNight);
+      sunLight.color.copy(sunDayColor).lerp(sunNightColor, currentNight);
+      inkLineMat.color.copy(inkDayColor).lerp(inkNightColor, currentNight);
+
+      for (const mat of nightWindows) {
+        mat.emissiveIntensity = THREE.MathUtils.lerp(0.05, 1.35, currentNight);
+      }
+      for (const item of nightGlowObjects) {
+        item.mat.opacity = THREE.MathUtils.lerp(0.03, item.max, currentNight);
+      }
     }
 
     // Landmark animations
@@ -990,9 +1053,11 @@ export function createArchipelagoWorld(
       slab.rotation.y = -angle;
     });
 
-    evalBars.forEach(({ mesh, mat }, idx) => {
+    evalBars.forEach(({ mesh, mat, baseHeight }, idx) => {
       const pulse = 0.88 + 0.22 * Math.sin(elapsed * 2.2 - idx * 0.32);
-      mesh.scale.y = pulse;
+      const scaledH = baseHeight * pulse;
+      mesh.scale.y = scaledH;
+      mesh.position.y = dY + scaledH * 0.5;
       mat.emissiveIntensity =
         THREE.MathUtils.lerp(0.2, 0.95, currentNight) * pulse;
     });
@@ -1045,7 +1110,30 @@ export function createArchipelagoWorld(
     wakeRing.scale.setScalar(0.85 + ((elapsed * 1.6) % 1) * 0.8);
 
     // Camera movement
-    if (activeMode === "explore") {
+    if (activeMode === "tour") {
+      const maxIndex = TOUR_PRESET_LIST.length - 1;
+      const progress = Math.max(
+        0,
+        Math.min(maxIndex, callbacks.getTourProgress()),
+      );
+      const i0 = Math.floor(progress);
+      const i1 = Math.min(maxIndex, i0 + 1);
+      const t = progress - i0;
+      const s = t * t * (3 - 2 * t);
+      const a = TOUR_PRESET_LIST[i0];
+      const b = TOUR_PRESET_LIST[i1];
+
+      targetCamPos.set(
+        a.position[0] + (b.position[0] - a.position[0]) * s,
+        a.position[1] + (b.position[1] - a.position[1]) * s,
+        a.position[2] + (b.position[2] - a.position[2]) * s,
+      );
+      targetLookAt.set(
+        a.lookAt[0] + (b.lookAt[0] - a.lookAt[0]) * s,
+        a.lookAt[1] + (b.lookAt[1] - a.lookAt[1]) * s,
+        a.lookAt[2] + (b.lookAt[2] - a.lookAt[2]) * s,
+      );
+    } else if (activeMode === "explore") {
       const moveSpeed = 14 * dt;
       const forwardX = -Math.sin(exploreYaw);
       const forwardZ = -Math.cos(exploreYaw);
@@ -1079,39 +1167,50 @@ export function createArchipelagoWorld(
       );
     }
 
-    const lerpFactor = Math.min(1, dt * (activeMode === "explore" ? 8.5 : 4.2));
+    const lerpFactor = Math.min(1, dt * (activeMode === "explore" ? 8.5 : 5.5));
     camera.position.lerp(targetCamPos, lerpFactor);
     currentLookAt.lerp(targetLookAt, lerpFactor);
     camera.lookAt(currentLookAt);
 
     renderer.render(scene, camera);
 
-    // Project landmark pins & telemetry
-    const width = container.clientWidth || 1280;
-    const height = container.clientHeight || 800;
-    const pins: ProjectedPin[] = LANDMARKS.map((lm) => {
-      projVec.set(lm.pos[0], lm.pinHeight, lm.pos[2]).project(camera);
-      return {
-        id: lm.id,
-        x: (projVec.x * 0.5 + 0.5) * width,
-        y: (-projVec.y * 0.5 + 0.5) * height,
-        visible: projVec.z < 1 && projVec.z > -1,
-      };
-    });
+    // Project landmark pins & telemetry only when Map or Explore overlay is active
+    if (activeMode === "map" || activeMode === "explore") {
+      for (let i = 0; i < LANDMARKS.length; i++) {
+        const lm = LANDMARKS[i];
+        projVec.set(lm.pos[0], lm.pinHeight, lm.pos[2]).project(camera);
+        projectedPins[i].x = (projVec.x * 0.5 + 0.5) * viewportWidth;
+        projectedPins[i].y = (-projVec.y * 0.5 + 0.5) * viewportHeight;
+        projectedPins[i].visible = projVec.z < 1 && projVec.z > -1;
+      }
 
-    const headingRad = Math.atan2(
-      currentLookAt.x - camera.position.x,
-      -(currentLookAt.z - camera.position.z),
-    );
-    const heading = Math.round(((headingRad * 180) / Math.PI + 360) % 360);
-    const altitude = Math.round(camera.position.y * 10) / 10;
-    callbacks.onHudUpdate(pins, { heading, altitude });
+      const headingRad = Math.atan2(
+        currentLookAt.x - camera.position.x,
+        -(currentLookAt.z - camera.position.z),
+      );
+      telemetry.heading = Math.round(((headingRad * 180) / Math.PI + 360) % 360);
+      telemetry.altitude = Math.round(camera.position.y * 10) / 10;
+      callbacks.onHudUpdate(projectedPins, telemetry);
+    }
 
     if (!notifiedReady) {
       notifiedReady = true;
       callbacks.onReady();
     }
   };
+
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else if (!disposed && rafId === 0) {
+      prevTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   rafId = requestAnimationFrame(tick);
 
@@ -1137,19 +1236,18 @@ export function createArchipelagoWorld(
       }
     },
     setNight(night) {
-      targetNight = night ? 1 : 0;
-    },
-    focusLandmark(id) {
-      const lm = LANDMARKS.find((item) => item.id === id);
-      if (!lm) return;
-      exploreFocus.set(lm.pos[0], 1.5, lm.pos[2]);
-      exploreDist = 15;
-      explorePitch = 0.45;
+      const next = night ? 1 : 0;
+      if (next !== targetNight) {
+        targetNight = next;
+        nightDirty = true;
+      }
     },
     dispose() {
       disposed = true;
       cancelAnimationFrame(rafId);
+      rafId = 0;
       resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       canvas.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);

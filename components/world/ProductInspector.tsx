@@ -96,6 +96,7 @@ export function ProductInspector({
 
     return () => {
       if (dialog.open) {
+        dialog.close();
         document.body.style.overflow = overflowSnapshot.current;
       }
     };

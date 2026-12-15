@@ -1,8 +1,12 @@
-@import "tailwindcss" source(none);
-@custom-variant dark (&:where(.dark, .dark *));
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-@source "./";
-@source "../components";
+[hidden] {
+  display: none !important;
+}
 
 /* ---------------------------------------------------------------------------
    Tokens — Print-Meets-Screen Architectural Chart (Day & Night)
@@ -70,7 +74,6 @@
 --------------------------------------------------------------------------- */
 html {
   background: var(--paper);
-  scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
 }
@@ -111,15 +114,30 @@ a {
   text-decoration: none;
 }
 
+img,
+picture,
+svg {
+  display: block;
+}
+
 img {
   max-width: 100%;
   height: auto;
 }
 
 button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
 }
 
 a,
@@ -203,25 +221,13 @@ summary {
   box-shadow: 0 1px 0 var(--ink);
 }
 
-.chart-btn-primary,
-.button-solid {
+.chart-btn-primary {
   background: var(--ink);
   color: var(--paper);
 }
 
-.chart-btn-primary:hover,
-.button-solid:hover {
+.chart-btn-primary:hover {
   background: color-mix(in srgb, var(--ink) 88%, var(--copper));
-}
-
-.chart-btn-accent {
-  background: var(--copper);
-  color: #ffffff;
-  border-color: var(--ink);
-}
-
-.chart-btn-accent:hover {
-  background: color-mix(in srgb, var(--copper) 88%, var(--ink));
 }
 
 .chart-btn-teal {
@@ -471,10 +477,6 @@ summary {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

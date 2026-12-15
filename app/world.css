@@ -214,25 +214,15 @@
 .world-tour {
   position: relative;
   z-index: 10;
-  height: 100svh;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  pointer-events: none;
 }
 
 .tour-stop {
   position: relative;
   min-height: 100svh;
-  scroll-snap-align: start;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   padding: 88px clamp(20px, 4.5vw, 56px) 96px;
-}
-
-.tour-stop > * {
-  pointer-events: auto;
 }
 
 /* Stop 0: Monumental Sea Panorama */
@@ -240,7 +230,6 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  pointer-events: none;
 }
 
 .start-hero {
@@ -308,7 +297,6 @@
   border-radius: 3px;
   background: var(--surface);
   box-shadow: var(--card-shadow);
-  pointer-events: auto;
 }
 
 .hero-role {
@@ -333,17 +321,11 @@
   padding-inline: clamp(4px, 2vw, 24px);
 }
 
-.start-prompts > * {
-  pointer-events: auto;
-}
-
 /* ---------------------------------------------------------------------------
    Right-Anchored Tactile Print Cards (Stops 1-4)
 --------------------------------------------------------------------------- */
 .stop-card {
   width: min(100%, 430px);
-  max-height: calc(100svh - 172px);
-  overflow-y: auto;
   display: grid;
   gap: 14px;
   padding: 24px 26px;
@@ -1092,13 +1074,6 @@
     display: none;
   }
 
-  .world-tour {
-    height: auto;
-    overflow-y: visible;
-    scroll-snap-type: none;
-    pointer-events: auto;
-  }
-
   .tour-stop {
     min-height: auto;
     padding: 84px 16px 24px;
@@ -1118,8 +1093,6 @@
 
   .stop-card {
     width: 100%;
-    max-height: none;
-    overflow-y: visible;
   }
 
   .inspector-dialog {
@@ -1133,13 +1106,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .world-tour {
-    height: auto;
-    overflow-y: visible;
-    scroll-snap-type: none;
-    pointer-events: auto;
-  }
-
   .world-rail {
     display: none;
   }

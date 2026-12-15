@@ -125,6 +125,62 @@ test("3D coastal world renders, tour rail navigates, inspector switches surfaces
   expect(errors).toEqual([]);
 });
 
+test("desktop scrolling down and back up over open 3D water moves cleanly without getting stuck", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".world-canvas-wrap")).toHaveAttribute(
+    "data-world-ready",
+    "true",
+    { timeout: 15000 },
+  );
+
+  // Move mouse over open 3D ocean (outside the right-side cards)
+  await page.mouse.move(360, 450);
+
+  await page.mouse.wheel(0, 950);
+  await page.waitForTimeout(250);
+  await page.mouse.wheel(0, 950);
+
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(1200);
+  await expect(page.locator(".world-shell")).toHaveAttribute(
+    "data-active-stop",
+    "draftlens",
+  );
+
+  // Map open & close preserves scroll stop
+  const savedY = await page.evaluate(() => window.scrollY);
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await expect(page.locator(".world-shell")).toHaveAttribute(
+    "data-world-mode",
+    "map",
+  );
+  await page.getByRole("button", { name: "Close map", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(savedY - 50);
+  await expect(page.locator(".world-shell")).toHaveAttribute(
+    "data-active-stop",
+    "draftlens",
+  );
+
+  // Scroll cleanly back up to top over open water
+  await page.mouse.wheel(0, -950);
+  await page.waitForTimeout(250);
+  await page.mouse.wheel(0, -950);
+  await page.waitForTimeout(200);
+  await page.mouse.wheel(0, -200);
+
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator(".world-shell")).toHaveAttribute(
+    "data-active-stop",
+    "start",
+  );
+});
+
 test("3D world falls back cleanly on mobile and reduced motion", async ({
   page,
 }) => {

@@ -12,7 +12,7 @@ export default function ProjectNotFound() {
           to inspect the shipped builds.
         </p>
         <div>
-          <Link href="/#work" className="button">
+          <Link href="/#sideout" className="button">
             <ArrowLeft size={15} aria-hidden="true" />
             Back to selected work
           </Link>

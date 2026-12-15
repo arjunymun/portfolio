@@ -42,6 +42,7 @@ export function WorldCanvas({
   inspectProject,
   pinRefs,
   telemetryRef,
+  tourProgressRef,
 }: {
   stop: StopId;
   mode: WorldMode;
@@ -50,6 +51,7 @@ export function WorldCanvas({
     Partial<Record<Exclude<StopId, "start">, HTMLButtonElement | null>>
   >;
   telemetryRef: MutableRefObject<HTMLSpanElement | null>;
+  tourProgressRef: MutableRefObject<number>;
 }) {
   const canRender3D = useSyncExternalStore(
     subscribeMedia,
@@ -70,11 +72,13 @@ export function WorldCanvas({
 
     let cancelled = false;
     let instance: WorldController | null = null;
+    let lastTelemetry = "";
 
     import("./ArchipelagoScene")
       .then(({ createArchipelagoWorld }) => {
         if (cancelled) return;
         instance = createArchipelagoWorld(host, {
+          getTourProgress: () => tourProgressRef.current,
           onReady: () => {
             if (!cancelled) setReady(true);
           },
@@ -92,7 +96,11 @@ export function WorldCanvas({
               el.style.opacity = pin.visible ? "1" : "0";
             }
             if (telemetryRef.current) {
-              telemetryRef.current.textContent = `HDG ${String(telemetry.heading).padStart(3, "0")}° · ALT ${telemetry.altitude.toFixed(1)}m`;
+              const nextTelemetry = `HDG ${String(telemetry.heading).padStart(3, "0")}° · ALT ${telemetry.altitude.toFixed(1)}m`;
+              if (nextTelemetry !== lastTelemetry) {
+                lastTelemetry = nextTelemetry;
+                telemetryRef.current.textContent = nextTelemetry;
+              }
             }
           },
         });
@@ -118,7 +126,7 @@ export function WorldCanvas({
       instance?.dispose();
       controllerRef.current = null;
     };
-  }, [pinRefs, show3D, telemetryRef]);
+  }, [pinRefs, show3D, telemetryRef, tourProgressRef]);
 
   useEffect(() => {
     controllerRef.current?.setStop(stop);

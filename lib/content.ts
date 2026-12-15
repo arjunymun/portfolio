@@ -163,19 +163,19 @@ const draftLensLanding: ProjectScreenshot = {
 };
 
 const draftLensDashboard: ProjectScreenshot = {
-  src: "/projects/draftlens-dashboard.png",
+  src: "/studio/draftlens-dashboard.webp",
   alt: "DraftLens demo workspace showing document intake, pipeline runs, and saved report history",
-  width: 1440,
-  height: 1700,
+  width: 1280,
+  height: 889,
   caption:
     "The workspace exposes document ingestion, report history, and a seeded demo path when external APIs are unavailable.",
 };
 
 const draftLensReport: ProjectScreenshot = {
-  src: "/projects/draftlens-report.png",
+  src: "/studio/draftlens-report.webp",
   alt: "DraftLens structured analysis report with schema-validated scoring and Crossref/OpenAlex citation confidence",
-  width: 1440,
-  height: 2200,
+  width: 1280,
+  height: 889,
   caption:
     "The report view turns schema-validated extraction and Crossref/OpenAlex lookups into inspectable confidence states.",
 };

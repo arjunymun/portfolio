@@ -50,24 +50,99 @@ export function PortfolioWorld({
   >(null);
   const [indexOpen, setIndexOpen] = useState(false);
 
-  const tourRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef<Partial<Record<StopId, HTMLElement | null>>>({});
   const pinRefs = useRef<
     Partial<Record<Exclude<StopId, "start">, HTMLButtonElement | null>>
   >({});
   const telemetryRef = useRef<HTMLSpanElement | null>(null);
+  const tourProgressRef = useRef(0);
+  const savedScrollYRef = useRef(0);
+  const prevModeRef = useRef<WorldMode>("tour");
+  const pendingScrollStopRef = useRef<StopId | null>(null);
+  const programmaticTargetRef = useRef<{
+    stop: StopId;
+    targetY: number;
+    until: number;
+  } | null>(null);
 
-  const scrollToStop = useCallback((stop: StopId) => {
-    setInspectorProject(null);
-    setMode("tour");
-    setActiveStop(stop);
-    requestAnimationFrame(() => {
-      stopRefs.current[stop]?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
+  const computeScrollProgress = useCallback(() => {
+    const tops = STOP_ORDER.map((id) => stopRefs.current[id]?.offsetTop ?? 0);
+    const last = tops.length - 1;
+    const y = window.scrollY;
+    let progress = 0;
+
+    if (y <= tops[0]) {
+      progress = 0;
+    } else if (y >= tops[last]) {
+      progress = last;
+    } else {
+      for (let i = 0; i < last; i++) {
+        if (y >= tops[i] && y <= tops[i + 1]) {
+          const span = Math.max(1, tops[i + 1] - tops[i]);
+          progress = i + (y - tops[i]) / span;
+          break;
+        }
+      }
+    }
+
+    tourProgressRef.current = progress;
+    return { y, progress };
   }, []);
+
+  const performScrollToStop = useCallback(
+    (stop: StopId, behaviorOverride?: ScrollBehavior) => {
+      const target = stopRefs.current[stop];
+      if (!target) return;
+      const targetY = target.offsetTop;
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const behavior = behaviorOverride ?? (reduced ? "auto" : "smooth");
+
+      tourProgressRef.current = STOP_ORDER.indexOf(stop);
+      setActiveStop(stop);
+
+      if (behavior === "smooth") {
+        programmaticTargetRef.current = {
+          stop,
+          targetY,
+          until: performance.now() + 900,
+        };
+      } else {
+        programmaticTargetRef.current = null;
+      }
+
+      window.scrollTo({ top: targetY, behavior });
+    },
+    [],
+  );
+
+  const enterMode = useCallback(
+    (nextMode: WorldMode) => {
+      if (mode === "tour" && (nextMode === "map" || nextMode === "explore")) {
+        savedScrollYRef.current = window.scrollY;
+      }
+      setMode(nextMode);
+    },
+    [mode],
+  );
+
+  const scrollToStop = useCallback(
+    (stop: StopId) => {
+      setInspectorProject(null);
+      setActiveStop(stop);
+      tourProgressRef.current = STOP_ORDER.indexOf(stop);
+
+      if (mode === "map" || mode === "explore") {
+        pendingScrollStopRef.current = stop;
+        setMode("tour");
+      } else {
+        if (mode !== "tour") setMode("tour");
+        performScrollToStop(stop);
+      }
+    },
+    [mode, performScrollToStop],
+  );
 
   const openInspector = useCallback((slug: "sideout" | "draftlens") => {
     setActiveStop(slug);
@@ -81,38 +156,82 @@ export function PortfolioWorld({
   }, []);
 
   useEffect(() => {
+    const prevMode = prevModeRef.current;
+    prevModeRef.current = mode;
     if (mode !== "tour") return;
-    const elements = STOP_ORDER.map((id) => stopRefs.current[id]).filter(
-      Boolean,
-    ) as HTMLElement[];
-    if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let best: { id: StopId; ratio: number } | null = null;
-        for (const entry of entries) {
-          if (entry.isIntersecting && (!best || entry.intersectionRatio > best.ratio)) {
-            best = {
-              id: entry.target.id as StopId,
-              ratio: entry.intersectionRatio,
-            };
-          }
-        }
-        if (best) setActiveStop(best.id);
-      },
-      {
-        root:
-          window.matchMedia("(min-width: 768px)").matches &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? tourRef.current
-            : null,
-        threshold: [0.45, 0.7],
-      },
-    );
+    const pending = pendingScrollStopRef.current;
+    if (pending) {
+      pendingScrollStopRef.current = null;
+      const raf = requestAnimationFrame(() => performScrollToStop(pending));
+      return () => cancelAnimationFrame(raf);
+    }
 
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
-  }, [mode]);
+    if (prevMode === "map" || prevMode === "explore") {
+      const raf = requestAnimationFrame(() => {
+        window.scrollTo({ top: savedScrollYRef.current, behavior: "auto" });
+        computeScrollProgress();
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [computeScrollProgress, mode, performScrollToStop]);
+
+  useEffect(() => {
+    if (mode === "map" || mode === "explore") return;
+
+    let raf = 0;
+    const syncFromScroll = () => {
+      raf = 0;
+      const { y, progress } = computeScrollProgress();
+      const locked = programmaticTargetRef.current;
+      if (
+        locked &&
+        performance.now() < locked.until &&
+        Math.abs(y - locked.targetY) > 24
+      ) {
+        setActiveStop((prev) => (prev === locked.stop ? prev : locked.stop));
+        return;
+      }
+      programmaticTargetRef.current = null;
+      const nearest =
+        STOP_ORDER[
+          Math.max(0, Math.min(STOP_ORDER.length - 1, Math.round(progress)))
+        ];
+      setActiveStop((prev) => (prev === nearest ? prev : nearest));
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(syncFromScroll);
+    };
+
+    const clearLock = () => {
+      programmaticTargetRef.current = null;
+    };
+
+    syncFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("wheel", clearLock, { passive: true });
+    window.addEventListener("touchstart", clearLock, { passive: true });
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", clearLock);
+      window.removeEventListener("touchstart", clearLock);
+    };
+  }, [computeScrollProgress, mode]);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if ((STOP_ORDER as readonly string[]).includes(hash)) {
+      const raf = requestAnimationFrame(() =>
+        performScrollToStop(hash as StopId, "auto"),
+      );
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [performScrollToStop]);
 
   const inspectedSummary =
     inspectorProject === "sideout"
@@ -134,6 +253,7 @@ export function PortfolioWorld({
         inspectProject={inspectorProject ?? "sideout"}
         pinRefs={pinRefs}
         telemetryRef={telemetryRef}
+        tourProgressRef={tourProgressRef}
       />
 
       {/* Minimal Floating Top Bar */}
@@ -217,6 +337,13 @@ export function PortfolioWorld({
                   onClick={(event) => {
                     const parent = event.currentTarget.closest("details");
                     if (parent) parent.open = false;
+                    if (item.href.startsWith("/#")) {
+                      const target = item.href.slice(2);
+                      if ((STOP_ORDER as readonly string[]).includes(target)) {
+                        event.preventDefault();
+                        scrollToStop(target as StopId);
+                      }
+                    }
                   }}
                 >
                   <span>{item.label}</span>
@@ -296,9 +423,8 @@ export function PortfolioWorld({
         </div>
       ) : null}
 
-      {/* Scroll-Snap Tour Stops */}
+      {/* Tour Stops */}
       <main
-        ref={tourRef}
         className="world-tour"
         hidden={mode === "map" || mode === "explore"}
       >
@@ -686,7 +812,7 @@ export function PortfolioWorld({
           type="button"
           className={`dock-item${mode === "map" ? " is-active" : ""}`}
           aria-pressed={mode === "map"}
-          onClick={() => setMode(mode === "map" ? "tour" : "map")}
+          onClick={() => enterMode(mode === "map" ? "tour" : "map")}
         >
           <MapIcon size={15} aria-hidden="true" />
           <span>{mode === "map" ? "Close map" : "Map"}</span>
@@ -696,7 +822,7 @@ export function PortfolioWorld({
           type="button"
           className={`dock-item${mode === "explore" ? " is-active" : ""}`}
           aria-pressed={mode === "explore"}
-          onClick={() => setMode(mode === "explore" ? "tour" : "explore")}
+          onClick={() => enterMode(mode === "explore" ? "tour" : "explore")}
         >
           <Compass size={15} aria-hidden="true" />
           <span>{mode === "explore" ? "Back to tour" : "Explore 3D"}</span>

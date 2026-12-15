@@ -1,20 +1,17 @@
-# Portfolio
+# Arjun Yadav — Portfolio
 
-A software developer portfolio built with Next.js (App Router), TypeScript, and Tailwind CSS.
+Personal portfolio built with Next.js App Router, TypeScript, procedural Three.js (`MeshToonMaterial` + custom GLSL bathymetric sea chart), Remotion (`@remotion/player`), and Playwright end-to-end verification.
 
-## Getting started
+- Live site: [https://portfolio-navy-three-96.vercel.app](https://portfolio-navy-three-96.vercel.app)
+
+## Scripts
 
 Requires **Node.js 20.9.0 or later**.
 
 ```bash
-npm install
-npm run dev
+npm run dev        # Start development server
+npm run typecheck  # TypeScript check
+npm run lint       # ESLint check
+npm run build      # Production build
+npm run test:e2e   # Run Playwright suite against http://127.0.0.1:3001
 ```
-
-Open [http://localhost:3000](http://localhost:3000) to view the site.
-
-## Deploy on Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/your-username/portfolio)
-
-After your first deploy, add your live URL here as **Demo**.

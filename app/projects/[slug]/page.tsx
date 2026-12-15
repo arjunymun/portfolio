@@ -95,7 +95,7 @@ export default async function ProjectPage({
       />
       <div className="container editorial-container">
         <div>
-          <Link href="/#work" className="text-link back-link">
+          <Link href="/#sideout" className="text-link back-link">
             <ArrowLeft size={16} aria-hidden="true" />
             Back to work
           </Link>
@@ -254,31 +254,19 @@ export default async function ProjectPage({
         <section className="case-section">
           <p className="editorial-kicker">Product surfaces</p>
           <div className="case-surfaces">
-            {project.screenshots.slice(1, 5).map((shot) => {
-              const cleanSrc = shot.src
-                .replace(
-                  "/projects/draftlens-dashboard.png",
-                  "/studio/draftlens-dashboard.webp",
-                )
-                .replace(
-                  "/projects/draftlens-report.png",
-                  "/studio/draftlens-report.webp",
-                );
-              const isStudioWebp = cleanSrc.startsWith("/studio/");
-              return (
-                <figure key={shot.src} className="case-surface">
-                  <Image
-                    src={cleanSrc}
-                    alt={shot.alt}
-                    width={isStudioWebp ? 1280 : shot.width}
-                    height={isStudioWebp ? 889 : shot.height}
-                    className="case-surface-image"
-                    sizes="(max-width: 767px) 92vw, 560px"
-                  />
-                  <figcaption>{shot.caption}</figcaption>
-                </figure>
-              );
-            })}
+            {project.screenshots.slice(1, 5).map((shot) => (
+              <figure key={shot.src} className="case-surface">
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  className="case-surface-image"
+                  sizes="(max-width: 767px) 92vw, 560px"
+                />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -323,7 +311,7 @@ export default async function ProjectPage({
               LinkedIn
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <Link href="/#work" className="text-link">
+            <Link href="/#sideout" className="text-link">
               More work
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
